@@ -145,7 +145,7 @@ select.cal-input{cursor:pointer}
     <span id="navLogoutBtn" onclick="window.abAuth&&window.abAuth.signOut()">Logout</span>
   </div>
 </nav>
-<div class="prog-nav"><button class="nav-btn active" onclick="showSess('alex_STATS')">Stats</button><button class="nav-btn" onclick="showSess('alex_WARMUP')">Warm<span>Up</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Tue')">W1<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW1Thu')">W1<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sat')">W1<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sun')">W1<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Tue')">W2<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW2Thu')">W2<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sat')">W2<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sun')">W2<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Tue')">W3<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW3Thu')">W3<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sat')">W3<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sun')">W3<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Tue')">W4<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW4Thu')">W4<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sat')">W4<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sun')">W4<span>Legs</span></button></div>
+<div class="prog-nav"><button class="nav-btn active" onclick="showSess('alex_STATS')">Stats</button><button class="nav-btn" onclick="showSess('alex_WARMUP')">Warm<span>Up</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sat')">W1<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sun')">W1<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Tue')">W1<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW1Thu')">W1<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Tue')">W2<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW2Thu')">W2<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sat')">W2<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sun')">W2<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Tue')">W3<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW3Thu')">W3<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sat')">W3<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sun')">W3<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Tue')">W4<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW4Thu')">W4<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sat')">W4<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sun')">W4<span>Legs</span></button></div>
 <div class="main">
 <div id="alex_STATS" class="session active">
 <div class="wu-page" style="max-width:900px">
@@ -226,10 +226,619 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <div class="wu-item"><span class="wu-ex">Empty Bar Military</span><span class="wu-sets">1×10</span><span class="wu-note">Strict press — shoulder activation</span></div>
 </div>
 </div></div>
+<div id="alex_DecW1Sat" class="session">
+<div class="session-card">
+<div class="session-header">
+<div><div class="session-title">December Week 1 — Saturday — 6 Dec</div>
+<div class="session-sub">Chest &amp; Back + Power Finisher</div></div>
+<div><span class="badge badge-power">Power</span> <span class="badge badge-hyp">Hypertrophy</span></div>
+</div><div class="table-wrap"><table class="ex-table">
+<thead><tr>
+<th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th>
+</tr></thead>
+<tbody><tr><td colspan="4" class="section-divider power">Power</td></tr><tr id="alex_DecW1Sat_bthr_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_bthr_namebtn" onclick="toggleVariations('alex_DecW1Sat_bthr')">Bench Throw (Smith)</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_bthr_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_bthr','Bench Throw (Smith)',this)">Bench Throw (Smith)</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_bthr','DB Bench Throw',this)">DB Bench Throw</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_bthr_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_bthr')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_bthr_btn" onclick="toggleSets('alex_DecW1Sat_bthr')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_bthr_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_bthr_s1_kg" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_bthr_s1_rp" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_bthr_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_bthr_s2_kg" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_bthr_s2_rp" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_bthr_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_bthr_s3_kg" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_bthr_s3_rp" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_bthr_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_bthr_last">—</td>
+<td class="reps-cell">5</td>
+<td class="notes-cell"><div class="note-hint">Explosive — throw bar up, catch & reset. CNS fresh — max intent</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_bthr_note" rows="2"></textarea></td>
+</tr><tr id="alex_DecW1Sat_ren_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_ren_namebtn" onclick="toggleVariations('alex_DecW1Sat_ren')">Renegade Row Catch</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_ren_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_ren','Renegade Row Catch',this)">Renegade Row Catch</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ren','Single Arm DB Row Catch',this)">Single Arm DB Row Catch</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_ren_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_ren')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_ren_btn" onclick="toggleSets('alex_DecW1Sat_ren')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_ren_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ren_s1_kg" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_ren_s1_rp" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_ren_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ren_s2_kg" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_ren_s2_rp" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_ren_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ren_s3_kg" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_ren_s3_rp" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_ren_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_ren_last">—</td>
+<td class="reps-cell">5 each</td>
+<td class="notes-cell"><div class="note-hint">Row up — release at top, catch on way down</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_ren_note" rows="2"></textarea></td>
+</tr><tr><td colspan="4" class="section-divider">Chest</td></tr><tr id="alex_DecW1Sat_dbb_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_dbb_namebtn" onclick="toggleVariations('alex_DecW1Sat_dbb')">DB Bench Press</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_dbb_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_dbb','DB Bench Press',this)">DB Bench Press</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','BB Bench Press',this)">BB Bench Press</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','Incline DB Bench',this)">Incline DB Bench</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','Incline BB Bench',this)">Incline BB Bench</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','Cable Fly Press',this)">Cable Fly Press</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_dbb_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_dbb')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_dbb_btn" onclick="toggleSets('alex_DecW1Sat_dbb')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_dbb_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_dbb_s1_kg" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_dbb_s1_rp" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_dbb_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_dbb_s2_kg" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_dbb_s2_rp" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_dbb_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_dbb_s3_kg" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_dbb_s3_rp" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_dbb_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_dbb_last">—</td>
+<td class="reps-cell">6–8</td>
+<td class="notes-cell"><div class="note-hint">Full ROM — controlled descent, explosive press</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_dbb_note" rows="2"></textarea></td>
+</tr><tr id="alex_DecW1Sat_cfly_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_cfly_namebtn" onclick="toggleVariations('alex_DecW1Sat_cfly')">Cable Fly</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_cfly_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_cfly','Cable Fly',this)">Cable Fly</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','DB Fly',this)">DB Fly</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','Pec Deck',this)">Pec Deck</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','Low Cable Fly',this)">Low Cable Fly</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','High Cable Fly',this)">High Cable Fly</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_cfly_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_cfly')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_cfly_btn" onclick="toggleSets('alex_DecW1Sat_cfly')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_cfly_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cfly_s1_kg" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_cfly_s1_rp" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_cfly_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cfly_s2_kg" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_cfly_s2_rp" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_cfly_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cfly_s3_kg" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_cfly_s3_rp" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_cfly_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_cfly_last">—</td>
+<td class="reps-cell">10–12</td>
+<td class="notes-cell"><div class="note-hint">Wide arc — feel the stretch, squeeze at centre</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_cfly_note" rows="2"></textarea></td>
+</tr><tr><td colspan="4" class="section-divider">Back</td></tr><tr id="alex_DecW1Sat_ngcr_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_ngcr_namebtn" onclick="toggleVariations('alex_DecW1Sat_ngcr')">Neutral Grip Cable Row</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_ngcr_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_ngcr','Neutral Grip Cable Row',this)">Neutral Grip Cable Row</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ngcr','Wide Grip Cable Row',this)">Wide Grip Cable Row</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ngcr','Single Arm Cable Row',this)">Single Arm Cable Row</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ngcr','DB Row',this)">DB Row</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_ngcr_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_ngcr')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_ngcr_btn" onclick="toggleSets('alex_DecW1Sat_ngcr')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_ngcr_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ngcr_s1_kg" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_ngcr_s1_rp" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_ngcr_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ngcr_s2_kg" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_ngcr_s2_rp" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_ngcr_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ngcr_s3_kg" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_ngcr_s3_rp" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_ngcr_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_ngcr_last">—</td>
+<td class="reps-cell">6–8</td>
+<td class="notes-cell"><div class="note-hint">Drive elbows back, squeeze between shoulder blades</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_ngcr_note" rows="2"></textarea></td>
+</tr><tr id="alex_DecW1Sat_lpd_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_lpd_namebtn" onclick="toggleVariations('alex_DecW1Sat_lpd')">Lat Pulldown</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_lpd_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_lpd','Lat Pulldown',this)">Lat Pulldown</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Wide Grip Pulldown',this)">Wide Grip Pulldown</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Close Grip Pulldown',this)">Close Grip Pulldown</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Pull Up',this)">Pull Up</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Assisted Pull Up',this)">Assisted Pull Up</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_lpd_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_lpd')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_lpd_btn" onclick="toggleSets('alex_DecW1Sat_lpd')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_lpd_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_lpd_s1_kg" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_lpd_s1_rp" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_lpd_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_lpd_s2_kg" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_lpd_s2_rp" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_lpd_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_lpd_s3_kg" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_lpd_s3_rp" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_lpd_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_lpd_last">—</td>
+<td class="reps-cell">6–8</td>
+<td class="notes-cell"><div class="note-hint">Full stretch at top, pull to chest</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_lpd_note" rows="2"></textarea></td>
+</tr><tr id="alex_DecW1Sat_cpo_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_cpo_namebtn" onclick="toggleVariations('alex_DecW1Sat_cpo')">Cable Pullover</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_cpo_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_cpo','Cable Pullover',this)">Cable Pullover</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cpo','DB Lat Pullover',this)">DB Lat Pullover</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cpo','Straight Arm Pulldown',this)">Straight Arm Pulldown</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_cpo_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_cpo')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_cpo_btn" onclick="toggleSets('alex_DecW1Sat_cpo')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_cpo_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cpo_s1_kg" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_cpo_s1_rp" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_cpo_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cpo_s2_kg" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_cpo_s2_rp" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_cpo_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cpo_s3_kg" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_cpo_s3_rp" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_cpo_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_cpo_last">—</td>
+<td class="reps-cell">10–12</td>
+<td class="notes-cell"><div class="note-hint">Slight bend in elbows — arc from overhead to hips</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_cpo_note" rows="2"></textarea></td>
+</tr><tr><td colspan="4" class="section-divider power">Finisher</td></tr><tr id="alex_DecW1Sat_pbu_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sat_pbu_namebtn" onclick="toggleVariations('alex_DecW1Sat_pbu')">Press Ups Burnout</button>
+    <div class="variation-dropdown" id="alex_DecW1Sat_pbu_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_pbu','Press Ups Burnout',this)">Press Ups Burnout</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sat_pbu_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_pbu')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sat_pbu_btn" onclick="toggleSets('alex_DecW1Sat_pbu')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sat_pbu_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_pbu_s1_kg" onchange="onSetInput('alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sat_pbu_s1_rp" onchange="onSetInput('alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sat_pbu_s1_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sat_pbu_last">—</td>
+<td class="reps-cell">1×max</td>
+<td class="notes-cell"><div class="note-hint">Last thing — to failure</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_pbu_note" rows="2"></textarea></td>
+</tr></tbody>
+</table></div></div></div>
+<div id="alex_DecW1Sun" class="session">
+<div class="session-card">
+<div class="session-header">
+<div><div class="session-title">December Week 1 — Sunday — 7 Dec</div>
+<div class="session-sub">Legs &amp; Mobility — Warm Up → Plyos → Lifts</div></div>
+<span class="badge badge-power">Athletic</span>
+</div>
+<div class="table-wrap"><table class="ex-table">
+<thead><tr><th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td colspan="4" class="section-divider plyo">Warm Up</td></tr>
+<tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Leg Swings</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">10 each</td>
+<td class="notes-cell">Forward/back — controlled arc</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Hip Openers</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">10 each</td>
+<td class="notes-cell">Circular — in and out</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Walkouts</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">×8</td>
+<td class="notes-cell">Slow walk out to plank, hold 2s, walk back</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Kneeling Quad Nordic</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">×8</td>
+<td class="notes-cell">Slow lean forward — control descent</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Side Lunge → Hip Twist</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">8 each</td>
+<td class="notes-cell">Deep side lunge, rotate thorax at bottom</td>
+</tr>
+<tr><td colspan="4" class="section-divider prime">Priming</td></tr>
+<tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">SL Glute Bridge</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">10 each</td>
+<td class="notes-cell">Drive through heel — full hip extension</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">BW Squat</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">×10</td>
+<td class="notes-cell">Controlled — feel the depth</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Squat Jumps</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">×10</td>
+<td class="notes-cell">Explosive — full extension at top</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Hip Abduction</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">10 each</td>
+<td class="notes-cell">Side-lying or band — feel the glute</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Seated Hip Lifts</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">10 each</td>
+<td class="notes-cell">Drive knee up, control back down</td>
+</tr>
+<tr><td colspan="4" class="section-divider plyo">Plyometrics</td></tr>
+<tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Pogo Series</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">3×10</td>
+<td class="notes-cell">Stiff ankle — fast ground contact</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Side Jumps → Hops</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">3×8 each</td>
+<td class="notes-cell">Lateral bound — stick landing, then hop</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">SL Deceleration</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">3×5 each</td>
+<td class="notes-cell">Jump → land on one leg — absorb and hold 2s</td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">Fast Squat Jumps</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">3×25 sec</td>
+<td class="notes-cell">Max speed — continuous, stay bouncy</td>
+</tr>
+</tbody></table></div>
+<div class="ss-block">
+<div class="ss-label">⚡ Superset — SL Weighted Bulgarians → Bulgarian Jumps</div>
+<div class="table-wrap"><table class="ex-table">
+<thead><tr><th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th></tr></thead>
+<tbody><tr id="alex_DecW1Sun_slwb_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sun_slwb_namebtn" onclick="toggleVariations('alex_DecW1Sun_slwb')">SL Weighted Bulgarian</button>
+    <div class="variation-dropdown" id="alex_DecW1Sun_slwb_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_slwb','SL Weighted Bulgarian',this)">SL Weighted Bulgarian</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_slwb','SL Bulgarian (Barbell)',this)">SL Bulgarian (Barbell)</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_slwb','SL Bulgarian (Smith)',this)">SL Bulgarian (Smith)</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sun_slwb_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_slwb')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sun_slwb_btn" onclick="toggleSets('alex_DecW1Sun_slwb')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sun_slwb_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_slwb_s1_kg" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_slwb_s1_rp" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_slwb_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_slwb_s2_kg" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_slwb_s2_rp" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_slwb_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_slwb_s3_kg" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_slwb_s3_rp" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_slwb_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sun_slwb_last">—</td>
+<td class="reps-cell">6 each</td>
+<td class="notes-cell"><div class="note-hint">Weighted — control descent, single leg drive</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_slwb_note" rows="2"></textarea></td>
+</tr><tr class="list-row">
+<td class="ex-cell"><span class="ex-name-btn">SL Bulgarian Jump</span></td>
+<td class="last-cell empty">—</td>
+<td class="reps-cell">5 each</td>
+<td class="notes-cell">Explosive jump from same position — max height. Straight into this after the weighted set</td>
+</tr></tbody>
+</table></div>
+</div>
+<div class="table-wrap"><table class="ex-table">
+<thead><tr><th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td colspan="4" class="section-divider">Main Lifts</td></tr>
+<tr id="alex_DecW1Sun_hksq_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sun_hksq_namebtn" onclick="toggleVariations('alex_DecW1Sun_hksq')">Hack Squat</button>
+    <div class="variation-dropdown" id="alex_DecW1Sun_hksq_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_hksq','Hack Squat',this)">Hack Squat</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_hksq','Leg Press',this)">Leg Press</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_hksq','Smith Squat',this)">Smith Squat</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_hksq','DB Goblet Squat',this)">DB Goblet Squat</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sun_hksq_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_hksq')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sun_hksq_btn" onclick="toggleSets('alex_DecW1Sun_hksq')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sun_hksq_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_hksq_s1_kg" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_hksq_s1_rp" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_hksq_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_hksq_s2_kg" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_hksq_s2_rp" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_hksq_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_hksq_s3_kg" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_hksq_s3_rp" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_hksq_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sun_hksq_last">—</td>
+<td class="reps-cell">6–8</td>
+<td class="notes-cell"><div class="note-hint">Full depth — drive through heels</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_hksq_note" rows="2"></textarea></td>
+</tr><tr id="alex_DecW1Sun_lcrl_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sun_lcrl_namebtn" onclick="toggleVariations('alex_DecW1Sun_lcrl')">Leg Curl</button>
+    <div class="variation-dropdown" id="alex_DecW1Sun_lcrl_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_lcrl','Leg Curl',this)">Leg Curl</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lcrl','Single Leg Curl',this)">Single Leg Curl</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lcrl','Nordic Curl',this)">Nordic Curl</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lcrl','DB Leg Curl',this)">DB Leg Curl</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sun_lcrl_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_lcrl')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sun_lcrl_btn" onclick="toggleSets('alex_DecW1Sun_lcrl')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sun_lcrl_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lcrl_s1_kg" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_lcrl_s1_rp" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_lcrl_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lcrl_s2_kg" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_lcrl_s2_rp" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_lcrl_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lcrl_s3_kg" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_lcrl_s3_rp" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_lcrl_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sun_lcrl_last">—</td>
+<td class="reps-cell">8–10</td>
+<td class="notes-cell"><div class="note-hint">3 sec negative — full extension at bottom</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_lcrl_note" rows="2"></textarea></td>
+</tr><tr id="alex_DecW1Sun_lext_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sun_lext_namebtn" onclick="toggleVariations('alex_DecW1Sun_lext')">Leg Extension</button>
+    <div class="variation-dropdown" id="alex_DecW1Sun_lext_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_lext','Leg Extension',this)">Leg Extension</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lext','Single Leg Extension',this)">Single Leg Extension</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sun_lext_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_lext')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sun_lext_btn" onclick="toggleSets('alex_DecW1Sun_lext')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sun_lext_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lext_s1_kg" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_lext_s1_rp" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_lext_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lext_s2_kg" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_lext_s2_rp" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_lext_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lext_s3_kg" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_lext_s3_rp" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_lext_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sun_lext_last">—</td>
+<td class="reps-cell">8–10</td>
+<td class="notes-cell"><div class="note-hint">Squeeze at top — 2 sec hold</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_lext_note" rows="2"></textarea></td>
+</tr><tr id="alex_DecW1Sun_clf_row">
+<td class="ex-cell">
+  <div class="ex-name-wrap">
+    <button class="ex-name-btn" id="alex_DecW1Sun_clf_namebtn" onclick="toggleVariations('alex_DecW1Sun_clf')">Calf Pump (Leg Press)</button>
+    <div class="variation-dropdown" id="alex_DecW1Sun_clf_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_clf','Calf Pump (Leg Press)',this)">Calf Pump (Leg Press)</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_clf','Standing Calf Raise',this)">Standing Calf Raise</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_clf','Smith Calf Raise',this)">Smith Calf Raise</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_clf','Seated Calf Raise',this)">Seated Calf Raise</div><div class="custom-ex-row">
+<input class="custom-ex-input" id="alex_DecW1Sun_clf_custom" placeholder="Custom exercise..." type="text">
+<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_clf')">Use</button>
+</div></div>
+  </div>
+  <button class="expand-btn" id="alex_DecW1Sun_clf_btn" onclick="toggleSets('alex_DecW1Sun_clf')">Log ▾</button>
+  <div class="sets-grid" id="alex_DecW1Sun_clf_grid"><div class="set-row">
+<span class="set-label">Set 1</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_clf_s1_kg" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_clf_s1_rp" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_clf_s1_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 2</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_clf_s2_kg" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_clf_s2_rp" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_clf_s2_saved">✓</span>
+</div><div class="set-row">
+<span class="set-label">Set 3</span>
+<div class="set-inputs">
+<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_clf_s3_kg" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')">
+<span>kg ×</span>
+<input type="number" placeholder="reps" id="alex_DecW1Sun_clf_s3_rp" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')">
+</div>
+<span class="set-saved" id="alex_DecW1Sun_clf_s3_saved">✓</span>
+</div></div>
+</td>
+<td class="last-cell empty" id="alex_DecW1Sun_clf_last">—</td>
+<td class="reps-cell">15–20</td>
+<td class="notes-cell"><div class="note-hint">Full range — pause at top</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_clf_note" rows="2"></textarea></td>
+</tr>
+</tbody></table></div>
+</div></div>
 <div id="alex_DecW1Tue" class="session">
 <div class="session-card">
 <div class="session-header">
-<div><div class="session-title">December Week 1 — Tuesday</div>
+<div><div class="session-title">December Week 1 — Tuesday — 9 Dec</div>
 <div class="session-sub">Shoulders &amp; Arms → Muay Thai Clinch</div></div>
 <div><span class="badge badge-power">Power</span> <span class="badge badge-hyp">Hypertrophy</span></div>
 </div><div class="table-wrap"><table class="ex-table">
@@ -670,7 +1279,7 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <div id="alex_DecW1Thu" class="session">
 <div class="session-card">
 <div class="session-header">
-<div><div class="session-title">December Week 1 — Thursday</div>
+<div><div class="session-title">December Week 1 — Thursday — 11 Dec</div>
 <div class="session-sub">Full Body Strength — Pure Numbers Day</div></div>
 <span class="badge badge-strength">Strength</span>
 </div><div class="table-wrap"><table class="ex-table">
@@ -991,615 +1600,6 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <td class="notes-cell"><div class="note-hint">Strength set — heavy, full extension</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Thu_tpd_note" rows="2"></textarea></td>
 </tr></tbody>
 </table></div></div></div>
-<div id="alex_DecW1Sat" class="session">
-<div class="session-card">
-<div class="session-header">
-<div><div class="session-title">December Week 1 — Saturday</div>
-<div class="session-sub">Chest &amp; Back + Power Finisher</div></div>
-<div><span class="badge badge-hyp">Hypertrophy</span> <span class="badge badge-power">Power</span></div>
-</div><div class="table-wrap"><table class="ex-table">
-<thead><tr>
-<th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th>
-</tr></thead>
-<tbody><tr><td colspan="4" class="section-divider power">Power</td></tr><tr id="alex_DecW1Sat_bthr_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_bthr_namebtn" onclick="toggleVariations('alex_DecW1Sat_bthr')">Bench Throw (Smith)</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_bthr_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_bthr','Bench Throw (Smith)',this)">Bench Throw (Smith)</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_bthr','DB Bench Throw',this)">DB Bench Throw</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_bthr_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_bthr')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_bthr_btn" onclick="toggleSets('alex_DecW1Sat_bthr')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_bthr_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_bthr_s1_kg" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_bthr_s1_rp" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_bthr_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_bthr_s2_kg" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_bthr_s2_rp" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_bthr_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_bthr_s3_kg" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_bthr_s3_rp" onchange="onSetInput('alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_bthr','alex_DecW1Sat_bthr_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_bthr_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_bthr_last">—</td>
-<td class="reps-cell">5</td>
-<td class="notes-cell"><div class="note-hint">Explosive — throw bar up, catch & reset. CNS fresh — max intent</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_bthr_note" rows="2"></textarea></td>
-</tr><tr id="alex_DecW1Sat_ren_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_ren_namebtn" onclick="toggleVariations('alex_DecW1Sat_ren')">Renegade Row Catch</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_ren_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_ren','Renegade Row Catch',this)">Renegade Row Catch</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ren','Single Arm DB Row Catch',this)">Single Arm DB Row Catch</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_ren_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_ren')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_ren_btn" onclick="toggleSets('alex_DecW1Sat_ren')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_ren_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ren_s1_kg" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_ren_s1_rp" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_ren_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ren_s2_kg" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_ren_s2_rp" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_ren_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ren_s3_kg" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_ren_s3_rp" onchange="onSetInput('alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ren','alex_DecW1Sat_ren_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_ren_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_ren_last">—</td>
-<td class="reps-cell">5 each</td>
-<td class="notes-cell"><div class="note-hint">Row up — release at top, catch on way down</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_ren_note" rows="2"></textarea></td>
-</tr><tr><td colspan="4" class="section-divider">Chest</td></tr><tr id="alex_DecW1Sat_dbb_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_dbb_namebtn" onclick="toggleVariations('alex_DecW1Sat_dbb')">DB Bench Press</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_dbb_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_dbb','DB Bench Press',this)">DB Bench Press</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','BB Bench Press',this)">BB Bench Press</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','Incline DB Bench',this)">Incline DB Bench</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','Incline BB Bench',this)">Incline BB Bench</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_dbb','Cable Fly Press',this)">Cable Fly Press</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_dbb_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_dbb')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_dbb_btn" onclick="toggleSets('alex_DecW1Sat_dbb')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_dbb_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_dbb_s1_kg" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_dbb_s1_rp" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_dbb_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_dbb_s2_kg" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_dbb_s2_rp" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_dbb_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_dbb_s3_kg" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_dbb_s3_rp" onchange="onSetInput('alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_dbb','alex_DecW1Sat_dbb_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_dbb_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_dbb_last">—</td>
-<td class="reps-cell">6–8</td>
-<td class="notes-cell"><div class="note-hint">Full ROM — controlled descent, explosive press</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_dbb_note" rows="2"></textarea></td>
-</tr><tr id="alex_DecW1Sat_cfly_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_cfly_namebtn" onclick="toggleVariations('alex_DecW1Sat_cfly')">Cable Fly</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_cfly_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_cfly','Cable Fly',this)">Cable Fly</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','DB Fly',this)">DB Fly</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','Pec Deck',this)">Pec Deck</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','Low Cable Fly',this)">Low Cable Fly</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cfly','High Cable Fly',this)">High Cable Fly</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_cfly_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_cfly')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_cfly_btn" onclick="toggleSets('alex_DecW1Sat_cfly')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_cfly_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cfly_s1_kg" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_cfly_s1_rp" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_cfly_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cfly_s2_kg" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_cfly_s2_rp" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_cfly_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cfly_s3_kg" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_cfly_s3_rp" onchange="onSetInput('alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cfly','alex_DecW1Sat_cfly_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_cfly_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_cfly_last">—</td>
-<td class="reps-cell">10–12</td>
-<td class="notes-cell"><div class="note-hint">Wide arc — feel the stretch, squeeze at centre</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_cfly_note" rows="2"></textarea></td>
-</tr><tr><td colspan="4" class="section-divider">Back</td></tr><tr id="alex_DecW1Sat_ngcr_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_ngcr_namebtn" onclick="toggleVariations('alex_DecW1Sat_ngcr')">Neutral Grip Cable Row</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_ngcr_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_ngcr','Neutral Grip Cable Row',this)">Neutral Grip Cable Row</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ngcr','Wide Grip Cable Row',this)">Wide Grip Cable Row</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ngcr','Single Arm Cable Row',this)">Single Arm Cable Row</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_ngcr','DB Row',this)">DB Row</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_ngcr_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_ngcr')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_ngcr_btn" onclick="toggleSets('alex_DecW1Sat_ngcr')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_ngcr_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ngcr_s1_kg" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_ngcr_s1_rp" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_ngcr_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ngcr_s2_kg" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_ngcr_s2_rp" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_ngcr_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_ngcr_s3_kg" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_ngcr_s3_rp" onchange="onSetInput('alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_ngcr','alex_DecW1Sat_ngcr_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_ngcr_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_ngcr_last">—</td>
-<td class="reps-cell">6–8</td>
-<td class="notes-cell"><div class="note-hint">Drive elbows back, squeeze between shoulder blades</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_ngcr_note" rows="2"></textarea></td>
-</tr><tr id="alex_DecW1Sat_lpd_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_lpd_namebtn" onclick="toggleVariations('alex_DecW1Sat_lpd')">Lat Pulldown</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_lpd_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_lpd','Lat Pulldown',this)">Lat Pulldown</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Wide Grip Pulldown',this)">Wide Grip Pulldown</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Close Grip Pulldown',this)">Close Grip Pulldown</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Pull Up',this)">Pull Up</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_lpd','Assisted Pull Up',this)">Assisted Pull Up</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_lpd_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_lpd')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_lpd_btn" onclick="toggleSets('alex_DecW1Sat_lpd')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_lpd_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_lpd_s1_kg" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_lpd_s1_rp" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_lpd_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_lpd_s2_kg" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_lpd_s2_rp" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_lpd_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_lpd_s3_kg" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_lpd_s3_rp" onchange="onSetInput('alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_lpd','alex_DecW1Sat_lpd_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_lpd_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_lpd_last">—</td>
-<td class="reps-cell">6–8</td>
-<td class="notes-cell"><div class="note-hint">Full stretch at top, pull to chest</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_lpd_note" rows="2"></textarea></td>
-</tr><tr id="alex_DecW1Sat_cpo_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_cpo_namebtn" onclick="toggleVariations('alex_DecW1Sat_cpo')">Cable Pullover</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_cpo_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_cpo','Cable Pullover',this)">Cable Pullover</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cpo','DB Lat Pullover',this)">DB Lat Pullover</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sat_cpo','Straight Arm Pulldown',this)">Straight Arm Pulldown</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_cpo_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_cpo')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_cpo_btn" onclick="toggleSets('alex_DecW1Sat_cpo')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_cpo_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cpo_s1_kg" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_cpo_s1_rp" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_cpo_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cpo_s2_kg" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_cpo_s2_rp" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_cpo_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_cpo_s3_kg" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_cpo_s3_rp" onchange="onSetInput('alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')" onkeydown="handleEnter(event,'alex_DecW1Sat_cpo','alex_DecW1Sat_cpo_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_cpo_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_cpo_last">—</td>
-<td class="reps-cell">10–12</td>
-<td class="notes-cell"><div class="note-hint">Slight bend in elbows — arc from overhead to hips</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_cpo_note" rows="2"></textarea></td>
-</tr><tr><td colspan="4" class="section-divider power">Finisher</td></tr><tr id="alex_DecW1Sat_pbu_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sat_pbu_namebtn" onclick="toggleVariations('alex_DecW1Sat_pbu')">Press Ups Burnout</button>
-    <div class="variation-dropdown" id="alex_DecW1Sat_pbu_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sat_pbu','Press Ups Burnout',this)">Press Ups Burnout</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sat_pbu_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sat_pbu')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sat_pbu_btn" onclick="toggleSets('alex_DecW1Sat_pbu')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sat_pbu_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sat_pbu_s1_kg" onchange="onSetInput('alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sat_pbu_s1_rp" onchange="onSetInput('alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')" onkeydown="handleEnter(event,'alex_DecW1Sat_pbu','alex_DecW1Sat_pbu_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sat_pbu_s1_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sat_pbu_last">—</td>
-<td class="reps-cell">1×max</td>
-<td class="notes-cell"><div class="note-hint">Last thing — to failure</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sat_pbu_note" rows="2"></textarea></td>
-</tr></tbody>
-</table></div></div></div>
-<div id="alex_DecW1Sun" class="session">
-<div class="session-card">
-<div class="session-header">
-<div><div class="session-title">December Week 1 — Sunday</div>
-<div class="session-sub">Legs &amp; Mobility — Warm Up → Plyos → Lifts</div></div>
-<span class="badge badge-power">Athletic</span>
-</div>
-<div class="table-wrap"><table class="ex-table">
-<thead><tr><th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td colspan="4" class="section-divider plyo">Warm Up</td></tr>
-<tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Leg Swings</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">10 each</td>
-<td class="notes-cell">Forward/back — controlled arc</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Hip Openers</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">10 each</td>
-<td class="notes-cell">Circular — in and out</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Walkouts</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">×8</td>
-<td class="notes-cell">Slow walk out to plank, hold 2s, walk back</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Kneeling Quad Nordic</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">×8</td>
-<td class="notes-cell">Slow lean forward — control descent</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Side Lunge → Hip Twist</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">8 each</td>
-<td class="notes-cell">Deep side lunge, rotate thorax at bottom</td>
-</tr>
-<tr><td colspan="4" class="section-divider prime">Priming</td></tr>
-<tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">SL Glute Bridge</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">10 each</td>
-<td class="notes-cell">Drive through heel — full hip extension</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">BW Squat</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">×10</td>
-<td class="notes-cell">Controlled — feel the depth</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Squat Jumps</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">×10</td>
-<td class="notes-cell">Explosive — full extension at top</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Hip Abduction</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">10 each</td>
-<td class="notes-cell">Side-lying or band — feel the glute</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Seated Hip Lifts</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">10 each</td>
-<td class="notes-cell">Drive knee up, control back down</td>
-</tr>
-<tr><td colspan="4" class="section-divider plyo">Plyometrics</td></tr>
-<tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Pogo Series</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">3×10</td>
-<td class="notes-cell">Stiff ankle — fast ground contact</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Side Jumps → Hops</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">3×8 each</td>
-<td class="notes-cell">Lateral bound — stick landing, then hop</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">SL Deceleration</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">3×5 each</td>
-<td class="notes-cell">Jump → land on one leg — absorb and hold 2s</td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">Fast Squat Jumps</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">3×25 sec</td>
-<td class="notes-cell">Max speed — continuous, stay bouncy</td>
-</tr>
-</tbody></table></div>
-<div class="ss-block">
-<div class="ss-label">⚡ Superset — SL Weighted Bulgarians → Bulgarian Jumps</div>
-<div class="table-wrap"><table class="ex-table">
-<thead><tr><th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th></tr></thead>
-<tbody><tr id="alex_DecW1Sun_slwb_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sun_slwb_namebtn" onclick="toggleVariations('alex_DecW1Sun_slwb')">SL Weighted Bulgarian</button>
-    <div class="variation-dropdown" id="alex_DecW1Sun_slwb_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_slwb','SL Weighted Bulgarian',this)">SL Weighted Bulgarian</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_slwb','SL Bulgarian (Barbell)',this)">SL Bulgarian (Barbell)</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_slwb','SL Bulgarian (Smith)',this)">SL Bulgarian (Smith)</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sun_slwb_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_slwb')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sun_slwb_btn" onclick="toggleSets('alex_DecW1Sun_slwb')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sun_slwb_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_slwb_s1_kg" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_slwb_s1_rp" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_slwb_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_slwb_s2_kg" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_slwb_s2_rp" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_slwb_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_slwb_s3_kg" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_slwb_s3_rp" onchange="onSetInput('alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_slwb','alex_DecW1Sun_slwb_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_slwb_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sun_slwb_last">—</td>
-<td class="reps-cell">6 each</td>
-<td class="notes-cell"><div class="note-hint">Weighted — control descent, single leg drive</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_slwb_note" rows="2"></textarea></td>
-</tr><tr class="list-row">
-<td class="ex-cell"><span class="ex-name-btn">SL Bulgarian Jump</span></td>
-<td class="last-cell empty">—</td>
-<td class="reps-cell">5 each</td>
-<td class="notes-cell">Explosive jump from same position — max height. Straight into this after the weighted set</td>
-</tr></tbody>
-</table></div>
-</div>
-<div class="table-wrap"><table class="ex-table">
-<thead><tr><th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td colspan="4" class="section-divider">Main Lifts</td></tr>
-<tr id="alex_DecW1Sun_hksq_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sun_hksq_namebtn" onclick="toggleVariations('alex_DecW1Sun_hksq')">Hack Squat</button>
-    <div class="variation-dropdown" id="alex_DecW1Sun_hksq_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_hksq','Hack Squat',this)">Hack Squat</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_hksq','Leg Press',this)">Leg Press</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_hksq','Smith Squat',this)">Smith Squat</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_hksq','DB Goblet Squat',this)">DB Goblet Squat</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sun_hksq_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_hksq')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sun_hksq_btn" onclick="toggleSets('alex_DecW1Sun_hksq')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sun_hksq_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_hksq_s1_kg" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_hksq_s1_rp" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_hksq_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_hksq_s2_kg" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_hksq_s2_rp" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_hksq_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_hksq_s3_kg" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_hksq_s3_rp" onchange="onSetInput('alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_hksq','alex_DecW1Sun_hksq_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_hksq_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sun_hksq_last">—</td>
-<td class="reps-cell">6–8</td>
-<td class="notes-cell"><div class="note-hint">Full depth — drive through heels</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_hksq_note" rows="2"></textarea></td>
-</tr><tr id="alex_DecW1Sun_lcrl_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sun_lcrl_namebtn" onclick="toggleVariations('alex_DecW1Sun_lcrl')">Leg Curl</button>
-    <div class="variation-dropdown" id="alex_DecW1Sun_lcrl_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_lcrl','Leg Curl',this)">Leg Curl</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lcrl','Single Leg Curl',this)">Single Leg Curl</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lcrl','Nordic Curl',this)">Nordic Curl</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lcrl','DB Leg Curl',this)">DB Leg Curl</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sun_lcrl_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_lcrl')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sun_lcrl_btn" onclick="toggleSets('alex_DecW1Sun_lcrl')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sun_lcrl_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lcrl_s1_kg" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_lcrl_s1_rp" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_lcrl_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lcrl_s2_kg" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_lcrl_s2_rp" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_lcrl_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lcrl_s3_kg" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_lcrl_s3_rp" onchange="onSetInput('alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lcrl','alex_DecW1Sun_lcrl_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_lcrl_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sun_lcrl_last">—</td>
-<td class="reps-cell">8–10</td>
-<td class="notes-cell"><div class="note-hint">3 sec negative — full extension at bottom</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_lcrl_note" rows="2"></textarea></td>
-</tr><tr id="alex_DecW1Sun_lext_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sun_lext_namebtn" onclick="toggleVariations('alex_DecW1Sun_lext')">Leg Extension</button>
-    <div class="variation-dropdown" id="alex_DecW1Sun_lext_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_lext','Leg Extension',this)">Leg Extension</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_lext','Single Leg Extension',this)">Single Leg Extension</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sun_lext_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_lext')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sun_lext_btn" onclick="toggleSets('alex_DecW1Sun_lext')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sun_lext_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lext_s1_kg" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_lext_s1_rp" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_lext_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lext_s2_kg" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_lext_s2_rp" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_lext_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_lext_s3_kg" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_lext_s3_rp" onchange="onSetInput('alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_lext','alex_DecW1Sun_lext_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_lext_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sun_lext_last">—</td>
-<td class="reps-cell">8–10</td>
-<td class="notes-cell"><div class="note-hint">Squeeze at top — 2 sec hold</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_lext_note" rows="2"></textarea></td>
-</tr><tr id="alex_DecW1Sun_clf_row">
-<td class="ex-cell">
-  <div class="ex-name-wrap">
-    <button class="ex-name-btn" id="alex_DecW1Sun_clf_namebtn" onclick="toggleVariations('alex_DecW1Sun_clf')">Calf Pump (Leg Press)</button>
-    <div class="variation-dropdown" id="alex_DecW1Sun_clf_dd"><div class="variation-opt active" onclick="selectVariation('alex_DecW1Sun_clf','Calf Pump (Leg Press)',this)">Calf Pump (Leg Press)</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_clf','Standing Calf Raise',this)">Standing Calf Raise</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_clf','Smith Calf Raise',this)">Smith Calf Raise</div><div class="variation-opt" onclick="selectVariation('alex_DecW1Sun_clf','Seated Calf Raise',this)">Seated Calf Raise</div><div class="custom-ex-row">
-<input class="custom-ex-input" id="alex_DecW1Sun_clf_custom" placeholder="Custom exercise..." type="text">
-<button class="custom-ex-btn" onclick="addCustomEx('alex_DecW1Sun_clf')">Use</button>
-</div></div>
-  </div>
-  <button class="expand-btn" id="alex_DecW1Sun_clf_btn" onclick="toggleSets('alex_DecW1Sun_clf')">Log ▾</button>
-  <div class="sets-grid" id="alex_DecW1Sun_clf_grid"><div class="set-row">
-<span class="set-label">Set 1</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_clf_s1_kg" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_clf_s1_rp" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s1')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_clf_s1_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 2</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_clf_s2_kg" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_clf_s2_rp" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s2')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_clf_s2_saved">✓</span>
-</div><div class="set-row">
-<span class="set-label">Set 3</span>
-<div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="alex_DecW1Sun_clf_s3_kg" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="alex_DecW1Sun_clf_s3_rp" onchange="onSetInput('alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')" onkeydown="handleEnter(event,'alex_DecW1Sun_clf','alex_DecW1Sun_clf_s3')">
-</div>
-<span class="set-saved" id="alex_DecW1Sun_clf_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="alex_DecW1Sun_clf_last">—</td>
-<td class="reps-cell">15–20</td>
-<td class="notes-cell"><div class="note-hint">Full range — pause at top</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="alex_DecW1Sun_clf_note" rows="2"></textarea></td>
-</tr>
-</tbody></table></div>
-</div></div>
 <div id="alex_DecW2Tue" class="session">
 <div class="session-card">
 <div class="session-header">
@@ -2370,7 +2370,7 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <div class="session-header">
 <div><div class="session-title">December Week 2 — Saturday</div>
 <div class="session-sub">Chest &amp; Back + Power Finisher</div></div>
-<div><span class="badge badge-hyp">Hypertrophy</span> <span class="badge badge-power">Power</span></div>
+<div><span class="badge badge-power">Power</span> <span class="badge badge-hyp">Hypertrophy</span></div>
 </div><div class="table-wrap"><table class="ex-table">
 <thead><tr>
 <th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th>
@@ -3744,7 +3744,7 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <div class="session-header">
 <div><div class="session-title">December Week 3 — Saturday</div>
 <div class="session-sub">Chest &amp; Back + Power Finisher</div></div>
-<div><span class="badge badge-hyp">Hypertrophy</span> <span class="badge badge-power">Power</span></div>
+<div><span class="badge badge-power">Power</span> <span class="badge badge-hyp">Hypertrophy</span></div>
 </div><div class="table-wrap"><table class="ex-table">
 <thead><tr>
 <th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th>
@@ -5118,7 +5118,7 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <div class="session-header">
 <div><div class="session-title">December Week 4 — Saturday</div>
 <div class="session-sub">Chest &amp; Back + Power Finisher</div></div>
-<div><span class="badge badge-hyp">Hypertrophy</span> <span class="badge badge-power">Power</span></div>
+<div><span class="badge badge-power">Power</span> <span class="badge badge-hyp">Hypertrophy</span></div>
 </div><div class="table-wrap"><table class="ex-table">
 <thead><tr>
 <th>Exercise</th><th>Last Session</th><th>Reps</th><th>Notes</th>
