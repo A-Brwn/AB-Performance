@@ -134,6 +134,59 @@ select.cal-input{cursor:pointer}
 .cal-row-label{color:var(--muted)}
 .cal-row-val{font-weight:700;color:var(--purple-lt)}
 .cal-row-val.bulk{color:var(--green)}
+/* Meal Plan page */
+.mp-tabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.mp-tab{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:.35rem .9rem;font-size:.72rem;font-weight:700;cursor:pointer;color:var(--muted);transition:all .15s;text-transform:uppercase;letter-spacing:.06em}
+.mp-tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.mp-panel{display:none}.mp-panel.active{display:block}
+.rot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1.2rem}
+.rot-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}
+.rot-week-lbl{font-size:.58rem;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.rot-slot-lbl{font-size:.65rem;color:var(--muted);margin-bottom:2px}
+.rot-meal-name{font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:6px}
+.mp-pill{font-size:.62rem;padding:2px 8px;border-radius:20px;border:1px solid;font-weight:700;display:inline-block}
+.mp-pill-chicken{color:#4a9eff;border-color:#4a9eff;background:rgba(74,158,255,.08)}
+.mp-pill-beef{color:#e05c5c;border-color:#e05c5c;background:rgba(224,92,92,.08)}
+.mp-pill-fish{color:#f4845f;border-color:#f4845f;background:rgba(244,132,95,.08)}
+.rot-no-red{color:var(--green);font-size:.62rem;font-weight:700;margin-top:7px}
+.rot-note{font-size:.7rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.meal-card-mp{background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:.6rem}
+.meal-card-hdr{padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.meal-num-bubble{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;flex-shrink:0}
+.meal-title-col{flex:1}
+.meal-title-mp{font-size:.9rem;font-weight:700}
+.meal-pills{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.meal-kcal{font-size:1rem;font-weight:800;color:#4a9eff;text-align:right;flex-shrink:0}
+.meal-macro-sub{font-size:.62rem;color:var(--muted);text-align:right;margin-top:1px}
+.meal-expand-icon{font-size:.7rem;color:var(--muted);margin-left:4px;transition:transform .2s}
+.meal-card-mp.open .meal-expand-icon{transform:rotate(180deg)}
+.meal-body-mp{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+.meal-card-mp.open .meal-body-mp{display:block}
+.mp-ing-title{font-size:.58rem;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin:12px 0 6px}
+.mp-vb-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.mp-vb-tag{font-size:.65rem;padding:2px 7px;border-radius:12px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:var(--green)}
+.mp-bean-tag{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);color:var(--purple-lt)}
+.mp-ing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 16px}
+.mp-ing-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:.78rem}
+.mp-ing-row:last-child{border-bottom:none}
+.mp-ing-name{color:var(--white)}
+.mp-ing-qty{color:var(--muted);white-space:nowrap;margin-left:6px}
+.mp-steps{list-style:none;counter-reset:mpstep;margin-top:4px}
+.mp-steps li{counter-increment:mpstep;display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.78rem;line-height:1.5}
+.mp-steps li:last-child{border-bottom:none}
+.mp-steps li::before{content:counter(mpstep);min-width:20px;height:20px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--muted);flex-shrink:0;margin-top:1px}
+.mp-meal-note{background:var(--bg2);border-left:3px solid var(--purple-lt);border-radius:0 6px 6px 0;padding:7px 10px;font-size:.74rem;color:var(--muted);margin-top:10px;line-height:1.5}
+.mp-meal-note.mt{border-left-color:var(--red)}
+.prep-step-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.8rem;line-height:1.5}
+.prep-step-row:last-child{border-bottom:none}
+.prep-step-num{width:26px;height:26px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--muted);flex-shrink:0}
+.mp-cal-info{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.8rem;line-height:1.6;color:var(--muted);margin-bottom:.8rem}
+.mp-day-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.mp-day-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.mp-day-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.mp-day-kcal{font-size:1.2rem;font-weight:800;margin-bottom:3px}
+.mp-day-note{font-size:.72rem;color:var(--muted);line-height:1.4}
+@media(max-width:600px){.rot-grid{grid-template-columns:1fr}.mp-ing-grid{grid-template-columns:1fr}.mp-day-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -145,7 +198,7 @@ select.cal-input{cursor:pointer}
     <span id="navLogoutBtn" onclick="window.abAuth&&window.abAuth.signOut()">Logout</span>
   </div>
 </nav>
-<div class="prog-nav"><button class="nav-btn active" onclick="showSess('alex_STATS')">Stats</button><button class="nav-btn" onclick="showSess('alex_WARMUP')">Warm<span>Up</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sat')">W1<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sun')">W1<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Tue')">W1<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW1Thu')">W1<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sat')">W2<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sun')">W2<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Tue')">W2<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW2Thu')">W2<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sat')">W3<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sun')">W3<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Tue')">W3<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW3Thu')">W3<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sat')">W4<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sun')">W4<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Tue')">W4<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW4Thu')">W4<span>Str</span></button></div>
+<div class="prog-nav"><button class="nav-btn active" onclick="showSess('alex_STATS')">Stats</button><button class="nav-btn" onclick="showSess('alex_WARMUP')">Warm<span>Up</span></button><button class="nav-btn" onclick="showSess('alex_MEAL')" style="border-color:rgba(6,182,212,.4)">Meals<span>Plan</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sat')">W1<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Sun')">W1<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW1Tue')">W1<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW1Thu')">W1<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sat')">W2<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Sun')">W2<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW2Tue')">W2<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW2Thu')">W2<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sat')">W3<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Sun')">W3<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW3Tue')">W3<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW3Thu')">W3<span>Str</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sat')">W4<span>C+B</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Sun')">W4<span>Legs</span></button><button class="nav-btn" onclick="showSess('alex_DecW4Tue')">W4<span>Arms</span></button><button class="nav-btn strength" onclick="showSess('alex_DecW4Thu')">W4<span>Str</span></button></div>
 <div class="main">
 <div id="alex_STATS" class="session active">
 <div class="wu-page" style="max-width:900px">
@@ -225,6 +278,259 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <div class="wu-item"><span class="wu-ex">Empty Bar RDL</span><span class="wu-sets">1×10</span><span class="wu-note">Hip hinge pattern — bar stays close</span></div>
 <div class="wu-item"><span class="wu-ex">Empty Bar Military</span><span class="wu-sets">1×10</span><span class="wu-note">Strict press — shoulder activation</span></div>
 </div>
+</div></div>
+<div id="alex_MEAL" class="session">
+<div class="wu-page" style="max-width:960px">
+<h2>Meal Plan — December</h2>
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:1.2rem">3,500 kcal/day · 12 prepped meals/week · 6 base meals rotating A→B→C</p>
+
+<div class="mp-tabs">
+  <button class="mp-tab active" onclick="mpTab('rotation')">Rotation</button>
+  <button class="mp-tab" onclick="mpTab('meals')">Meals</button>
+  <button class="mp-tab" onclick="mpTab('prep')">Prep Guide</button>
+  <button class="mp-tab" onclick="mpTab('cals')">Calories</button>
+</div>
+
+<div class="mp-panel active" id="mp_rotation">
+  <div class="section-divider" style="margin-bottom:.7rem">Weekly Rotation</div>
+  <div class="rot-grid"><div class="rot-card">
+<div class="rot-week-lbl">Week A</div>
+<div class="rot-slot-lbl">Lunch</div>
+<div class="rot-meal-name">#1 Spiced Chicken Tray Bake</div>
+<span class="mp-pill mp-pill-chicken">{"chicken":"🍗 Chicken","beef":"🥩 Beef","fish":"🐟 Fish"}["chicken"]</span>
+<div class="rot-slot-lbl" style="margin-top:10px">Dinner</div>
+<div class="rot-meal-name">#3 Baked Salmon & Couscous</div>
+<span class="mp-pill mp-pill-fish">{"chicken":"🍗 Chicken","beef":"🥩 Beef","fish":"🐟 Fish"}["fish"]</span>
+<div class="rot-no-red">✓ No two red meats</div>
+<div class="rot-note">Chicken tray bake lunches. Salmon for dinner — fish on Muay Thai nights.</div>
+</div><div class="rot-card">
+<div class="rot-week-lbl">Week B</div>
+<div class="rot-slot-lbl">Lunch</div>
+<div class="rot-meal-name">#4 Thai Coconut Chicken Rice</div>
+<span class="mp-pill mp-pill-chicken">{"chicken":"🍗 Chicken","beef":"🥩 Beef","fish":"🐟 Fish"}["chicken"]</span>
+<div class="rot-slot-lbl" style="margin-top:10px">Dinner</div>
+<div class="rot-meal-name">#2 Beef Mince Bolognese</div>
+<span class="mp-pill mp-pill-beef">{"chicken":"🍗 Chicken","beef":"🥩 Beef","fish":"🐟 Fish"}["beef"]</span>
+<div class="rot-no-red">✓ No two red meats</div>
+<div class="rot-note">Thai coconut chicken lunches. Beef bolognese dinners.</div>
+</div><div class="rot-card">
+<div class="rot-week-lbl">Week C</div>
+<div class="rot-slot-lbl">Lunch</div>
+<div class="rot-meal-name">#6 White Fish & Spinach Pasta</div>
+<span class="mp-pill mp-pill-fish">{"chicken":"🍗 Chicken","beef":"🥩 Beef","fish":"🐟 Fish"}["fish"]</span>
+<div class="rot-slot-lbl" style="margin-top:10px">Dinner</div>
+<div class="rot-meal-name">#5 Chilli Con Carne</div>
+<span class="mp-pill mp-pill-beef">{"chicken":"🍗 Chicken","beef":"🥩 Beef","fish":"🐟 Fish"}["beef"]</span>
+<div class="rot-no-red">✓ No two red meats</div>
+<div class="rot-note">White fish pasta lunches. Chilli con carne dinners.</div>
+</div></div>
+  <div class="section-divider" style="margin-bottom:.7rem">Muay Thai Days</div>
+  <div class="wu-page" style="padding:.9rem 1rem;margin-bottom:1rem">
+    <div class="prep-step-row"><div class="prep-step-num">🥊</div><div><strong>Tuesday &amp; Friday evenings</strong> — use the fish meal (Meal 3 or 6) on these nights. Light, easy to digest before and after training. Avoid beef chilli or bolognese on these nights.</div></div>
+    <div class="prep-step-row"><div class="prep-step-num">🥤</div><div><strong>Protein shake daily</strong> — 700–800 kcal. Counts toward your 3,500 kcal target. Keep it in every day, especially on double training days.</div></div>
+  </div>
+</div>
+
+<div class="mp-panel" id="mp_meals">
+  <div class="section-divider" style="margin-bottom:.7rem">The 6 Meals</div>
+  <div class="meal-card-mp" id="mpcard_m1">
+<div class="meal-card-hdr" onclick="toggleMpMeal('m1')">
+  <div class="meal-num-bubble" style="background:#4a9eff">1</div>
+  <div class="meal-title-col">
+    <div class="meal-title-mp">Spiced Chicken Tray Bake</div>
+    <div class="meal-pills">
+      <span class="mp-pill mp-pill-chicken">🍗 Chicken</span>
+      <span class="mp-pill" style="color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08)">📦 Rice</span>
+    </div>
+  </div>
+  <div>
+    <div class="meal-kcal">~800</div>
+    <div class="meal-macro-sub">P ~68g · C ~85g · F ~18g</div>
+  </div>
+  <div class="meal-expand-icon">▾</div>
+</div>
+<div class="meal-body-mp">
+  <div class="mp-ing-title">Veg &amp; Beans</div>
+  <div class="mp-vb-row"><span class="mp-vb-tag">Red pepper</span><span class="mp-vb-tag">Yellow pepper</span><span class="mp-vb-tag">Red onion</span><span class="mp-vb-tag">Broccoli</span><span class="mp-vb-tag">Spinach</span><span class="mp-vb-tag mp-bean-tag">Black beans</span></div>
+  <div class="mp-ing-title">Ingredients (per 2 servings / prep batch)</div>
+  <div class="mp-ing-grid"><div class="mp-ing-row"><span class="mp-ing-name">Chicken breasts</span><span class="mp-ing-qty">2 large (~360g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Basmati rice</span><span class="mp-ing-qty">250g dry</span></div><div class="mp-ing-row"><span class="mp-ing-name">Black beans</span><span class="mp-ing-qty">1 tin, drained (~240g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Red pepper</span><span class="mp-ing-qty">1, sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Yellow pepper</span><span class="mp-ing-qty">1, sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Red onion</span><span class="mp-ing-qty">1 large, wedged</span></div><div class="mp-ing-row"><span class="mp-ing-name">Broccoli</span><span class="mp-ing-qty">1 head, florets</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spinach</span><span class="mp-ing-qty">2 large handfuls</span></div><div class="mp-ing-row"><span class="mp-ing-name">Olive oil</span><span class="mp-ing-qty">3 tbsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Smoked paprika</span><span class="mp-ing-qty">2 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Cumin</span><span class="mp-ing-qty">1 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Garlic powder</span><span class="mp-ing-qty">1 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chilli flakes</span><span class="mp-ing-qty">pinch</span></div><div class="mp-ing-row"><span class="mp-ing-name">Salt & pepper</span><span class="mp-ing-qty">to taste</span></div></div>
+  <div class="mp-ing-title">Method</div>
+  <ol class="mp-steps"><li>Preheat oven 200°C. Slice chicken into thick strips.</li><li>Toss chicken with olive oil, paprika, cumin, garlic powder, chilli, salt & pepper.</li><li>Spread peppers, onion and broccoli on a large tray. Nestle chicken on top. Roast 25–30 min.</li><li>Cook rice per pack. Stir black beans into rice while warm. Fold in spinach until wilted.</li><li>Portion rice base into containers, top with chicken and roasted veg. 4 days fridge.</li></ol>
+  <div class="mp-meal-note ">Muay Thai ok — lighter than beef, easy on the stomach pre/post training.</div>
+</div>
+</div><div class="meal-card-mp" id="mpcard_m2">
+<div class="meal-card-hdr" onclick="toggleMpMeal('m2')">
+  <div class="meal-num-bubble" style="background:#e05c5c">2</div>
+  <div class="meal-title-col">
+    <div class="meal-title-mp">Beef Mince Bolognese</div>
+    <div class="meal-pills">
+      <span class="mp-pill mp-pill-beef">🥩 Beef</span>
+      <span class="mp-pill" style="color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08)">📦 Pasta</span>
+    </div>
+  </div>
+  <div>
+    <div class="meal-kcal">~820</div>
+    <div class="meal-macro-sub">P ~70g · C ~88g · F ~22g</div>
+  </div>
+  <div class="meal-expand-icon">▾</div>
+</div>
+<div class="meal-body-mp">
+  <div class="mp-ing-title">Veg &amp; Beans</div>
+  <div class="mp-vb-row"><span class="mp-vb-tag">Carrot</span><span class="mp-vb-tag">Onion</span><span class="mp-vb-tag">Spinach</span><span class="mp-vb-tag">Kale</span><span class="mp-vb-tag mp-bean-tag">Red lentils</span></div>
+  <div class="mp-ing-title">Ingredients (per 2 servings / prep batch)</div>
+  <div class="mp-ing-grid"><div class="mp-ing-row"><span class="mp-ing-name">Lean beef mince</span><span class="mp-ing-qty">600g</span></div><div class="mp-ing-row"><span class="mp-ing-name">Pasta (penne/rigatoni)</span><span class="mp-ing-qty">250g dry</span></div><div class="mp-ing-row"><span class="mp-ing-name">Red lentils</span><span class="mp-ing-qty">150g dry</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chopped tomatoes</span><span class="mp-ing-qty">1 tin</span></div><div class="mp-ing-row"><span class="mp-ing-name">Carrot</span><span class="mp-ing-qty">2 medium, grated</span></div><div class="mp-ing-row"><span class="mp-ing-name">Onion</span><span class="mp-ing-qty">1 large, diced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spinach</span><span class="mp-ing-qty">2 large handfuls</span></div><div class="mp-ing-row"><span class="mp-ing-name">Kale</span><span class="mp-ing-qty">1 large handful, shredded</span></div><div class="mp-ing-row"><span class="mp-ing-name">Garlic</span><span class="mp-ing-qty">4 cloves, minced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Beef stock cube</span><span class="mp-ing-qty">1</span></div><div class="mp-ing-row"><span class="mp-ing-name">Tomato puree</span><span class="mp-ing-qty">2 tbsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Olive oil</span><span class="mp-ing-qty">2 tbsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Mixed herbs / oregano</span><span class="mp-ing-qty">2 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Salt & pepper</span><span class="mp-ing-qty">to taste</span></div></div>
+  <div class="mp-ing-title">Method</div>
+  <ol class="mp-steps"><li>Cook lentils in water until soft (~15 min), drain and set aside.</li><li>Fry onion in olive oil 3 min, add garlic 1 min, add mince and brown.</li><li>Stir in grated carrot, tomato puree, herbs. Add chopped tomatoes + stock cube + 100ml water.</li><li>Simmer 20 min low heat. Stir in lentils, kale and spinach. Cook 5 more min.</li><li>Cook pasta. Combine. Portion into containers. 4 days fridge.</li></ol>
+  <div class="mp-meal-note ">Red meat — do not pair with Meal 5 in same week.</div>
+</div>
+</div><div class="meal-card-mp" id="mpcard_m3">
+<div class="meal-card-hdr" onclick="toggleMpMeal('m3')">
+  <div class="meal-num-bubble" style="background:#f4845f">3</div>
+  <div class="meal-title-col">
+    <div class="meal-title-mp">Baked Salmon & Couscous</div>
+    <div class="meal-pills">
+      <span class="mp-pill mp-pill-fish">🐟 Fish</span>
+      <span class="mp-pill" style="color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08)">📦 Couscous</span>
+    </div>
+  </div>
+  <div>
+    <div class="meal-kcal">~780</div>
+    <div class="meal-macro-sub">P ~62g · C ~76g · F ~28g</div>
+  </div>
+  <div class="meal-expand-icon">▾</div>
+</div>
+<div class="meal-body-mp">
+  <div class="mp-ing-title">Veg &amp; Beans</div>
+  <div class="mp-vb-row"><span class="mp-vb-tag">Red pepper</span><span class="mp-vb-tag">Spring onions</span><span class="mp-vb-tag">Broccoli</span><span class="mp-vb-tag">Spinach</span><span class="mp-vb-tag mp-bean-tag">Chickpeas</span></div>
+  <div class="mp-ing-title">Ingredients (per 2 servings / prep batch)</div>
+  <div class="mp-ing-grid"><div class="mp-ing-row"><span class="mp-ing-name">Salmon fillets</span><span class="mp-ing-qty">2 large (~340g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Couscous</span><span class="mp-ing-qty">250g dry</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chickpeas</span><span class="mp-ing-qty">1 tin, drained (~240g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spinach</span><span class="mp-ing-qty">3 large handfuls</span></div><div class="mp-ing-row"><span class="mp-ing-name">Red pepper</span><span class="mp-ing-qty">1, roasted & sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spring onions</span><span class="mp-ing-qty">4, sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Broccoli</span><span class="mp-ing-qty">1 head, florets, steamed</span></div><div class="mp-ing-row"><span class="mp-ing-name">Lemon</span><span class="mp-ing-qty">1, zest & juice</span></div><div class="mp-ing-row"><span class="mp-ing-name">Olive oil</span><span class="mp-ing-qty">3 tbsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Garlic</span><span class="mp-ing-qty">2 cloves, minced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Cumin</span><span class="mp-ing-qty">1 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Paprika</span><span class="mp-ing-qty">1 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Salt & pepper</span><span class="mp-ing-qty">to taste</span></div></div>
+  <div class="mp-ing-title">Method</div>
+  <ol class="mp-steps"><li>Preheat oven 190°C. Rub salmon with olive oil, garlic, paprika, lemon zest, salt & pepper.</li><li>Bake salmon on tray 15–18 min. Roast pepper alongside on same tray if needed.</li><li>Pour boiling stock over couscous (1:1 ratio), cover and sit 5 min. Fluff with fork.</li><li>Mix couscous with chickpeas, spinach, spring onions, steamed broccoli, lemon juice, olive oil.</li><li>Portion couscous into containers, top with salmon fillet. 3 days fridge (fish).</li></ol>
+  <div class="mp-meal-note mt">🥊 Muay Thai dinner — light, anti-inflammatory, easy to digest.</div>
+</div>
+</div><div class="meal-card-mp" id="mpcard_m4">
+<div class="meal-card-hdr" onclick="toggleMpMeal('m4')">
+  <div class="meal-num-bubble" style="background:#4a9eff">4</div>
+  <div class="meal-title-col">
+    <div class="meal-title-mp">Thai Coconut Chicken Rice</div>
+    <div class="meal-pills">
+      <span class="mp-pill mp-pill-chicken">🍗 Chicken</span>
+      <span class="mp-pill" style="color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08)">📦 Rice</span>
+    </div>
+  </div>
+  <div>
+    <div class="meal-kcal">~810</div>
+    <div class="meal-macro-sub">P ~65g · C ~88g · F ~26g</div>
+  </div>
+  <div class="meal-expand-icon">▾</div>
+</div>
+<div class="meal-body-mp">
+  <div class="mp-ing-title">Veg &amp; Beans</div>
+  <div class="mp-vb-row"><span class="mp-vb-tag">Red pepper</span><span class="mp-vb-tag">Green pepper</span><span class="mp-vb-tag">Kale</span><span class="mp-vb-tag">Spring onions</span><span class="mp-vb-tag">Carrot</span><span class="mp-vb-tag mp-bean-tag">Kidney beans</span></div>
+  <div class="mp-ing-title">Ingredients (per 2 servings / prep batch)</div>
+  <div class="mp-ing-grid"><div class="mp-ing-row"><span class="mp-ing-name">Chicken breasts</span><span class="mp-ing-qty">2 large (~360g), diced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Basmati rice</span><span class="mp-ing-qty">250g dry</span></div><div class="mp-ing-row"><span class="mp-ing-name">Coconut milk</span><span class="mp-ing-qty">1 tin (400ml)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Kidney beans</span><span class="mp-ing-qty">1 tin, drained (~240g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Red pepper</span><span class="mp-ing-qty">1, sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Green pepper</span><span class="mp-ing-qty">1, sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Kale</span><span class="mp-ing-qty">2 large handfuls, shredded</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spring onions</span><span class="mp-ing-qty">4, sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Carrot</span><span class="mp-ing-qty">1 large, julienned or grated</span></div><div class="mp-ing-row"><span class="mp-ing-name">Garlic</span><span class="mp-ing-qty">3 cloves</span></div><div class="mp-ing-row"><span class="mp-ing-name">Ginger</span><span class="mp-ing-qty">thumb-sized piece, grated</span></div><div class="mp-ing-row"><span class="mp-ing-name">Soy sauce</span><span class="mp-ing-qty">2 tbsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Olive oil</span><span class="mp-ing-qty">2 tbsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chilli flakes</span><span class="mp-ing-qty">to taste</span></div></div>
+  <div class="mp-ing-title">Method</div>
+  <ol class="mp-steps"><li>Cook rice separately. Fry garlic and ginger in oil 1 min.</li><li>Add chicken, brown all sides (~5 min). Add peppers and carrot, fry 3 min.</li><li>Pour in coconut milk + soy sauce + chilli. Simmer 10 min.</li><li>Stir in kidney beans, kale, spring onions. Cook until kale wilted (~3 min).</li><li>Serve over rice. Portion into containers. 4 days fridge.</li></ol>
+  <div class="mp-meal-note ">One pot. Big flavour. Good for high training weeks.</div>
+</div>
+</div><div class="meal-card-mp" id="mpcard_m5">
+<div class="meal-card-hdr" onclick="toggleMpMeal('m5')">
+  <div class="meal-num-bubble" style="background:#e05c5c">5</div>
+  <div class="meal-title-col">
+    <div class="meal-title-mp">Chilli Con Carne</div>
+    <div class="meal-pills">
+      <span class="mp-pill mp-pill-beef">🥩 Beef</span>
+      <span class="mp-pill" style="color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08)">📦 Rice</span>
+    </div>
+  </div>
+  <div>
+    <div class="meal-kcal">~830</div>
+    <div class="meal-macro-sub">P ~68g · C ~88g · F ~20g</div>
+  </div>
+  <div class="meal-expand-icon">▾</div>
+</div>
+<div class="meal-body-mp">
+  <div class="mp-ing-title">Veg &amp; Beans</div>
+  <div class="mp-vb-row"><span class="mp-vb-tag">Red pepper</span><span class="mp-vb-tag">Green pepper</span><span class="mp-vb-tag">Onion</span><span class="mp-vb-tag">Spinach</span><span class="mp-vb-tag">Broccoli</span><span class="mp-vb-tag mp-bean-tag">Kidney beans</span></div>
+  <div class="mp-ing-title">Ingredients (per 2 servings / prep batch)</div>
+  <div class="mp-ing-grid"><div class="mp-ing-row"><span class="mp-ing-name">Lean beef mince</span><span class="mp-ing-qty">600g</span></div><div class="mp-ing-row"><span class="mp-ing-name">Basmati rice</span><span class="mp-ing-qty">250g dry</span></div><div class="mp-ing-row"><span class="mp-ing-name">Kidney beans</span><span class="mp-ing-qty">1 tin, drained (~240g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chopped tomatoes</span><span class="mp-ing-qty">1 tin</span></div><div class="mp-ing-row"><span class="mp-ing-name">Red pepper</span><span class="mp-ing-qty">1, diced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Green pepper</span><span class="mp-ing-qty">1, diced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Onion</span><span class="mp-ing-qty">1 large, diced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spinach</span><span class="mp-ing-qty">2 handfuls</span></div><div class="mp-ing-row"><span class="mp-ing-name">Broccoli</span><span class="mp-ing-qty">½ head, small florets, added last</span></div><div class="mp-ing-row"><span class="mp-ing-name">Garlic</span><span class="mp-ing-qty">4 cloves</span></div><div class="mp-ing-row"><span class="mp-ing-name">Beef stock cube</span><span class="mp-ing-qty">1</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chilli powder</span><span class="mp-ing-qty">1–2 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Cumin</span><span class="mp-ing-qty">1 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Smoked paprika</span><span class="mp-ing-qty">1 tsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Olive oil</span><span class="mp-ing-qty">2 tbsp</span></div></div>
+  <div class="mp-ing-title">Method</div>
+  <ol class="mp-steps"><li>Fry onion and garlic in oil 3 min. Add mince, brown completely.</li><li>Add peppers, fry 2 min. Stir in spices, cook 1 min.</li><li>Add chopped tomatoes + stock cube + splash of water. Simmer 20 min.</li><li>Stir in kidney beans, broccoli and spinach. Cook 5 more min until broccoli tender.</li><li>Cook rice. Portion chilli on rice into containers. 4 days fridge.</li></ol>
+  <div class="mp-meal-note ">Red meat — do not pair with Meal 2 in same week.</div>
+</div>
+</div><div class="meal-card-mp" id="mpcard_m6">
+<div class="meal-card-hdr" onclick="toggleMpMeal('m6')">
+  <div class="meal-num-bubble" style="background:#f4845f">6</div>
+  <div class="meal-title-col">
+    <div class="meal-title-mp">White Fish & Spinach Pasta</div>
+    <div class="meal-pills">
+      <span class="mp-pill mp-pill-fish">🐟 Fish</span>
+      <span class="mp-pill" style="color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08)">📦 Pasta</span>
+    </div>
+  </div>
+  <div>
+    <div class="meal-kcal">~770</div>
+    <div class="meal-macro-sub">P ~60g · C ~84g · F ~22g</div>
+  </div>
+  <div class="meal-expand-icon">▾</div>
+</div>
+<div class="meal-body-mp">
+  <div class="mp-ing-title">Veg &amp; Beans</div>
+  <div class="mp-vb-row"><span class="mp-vb-tag">Spinach</span><span class="mp-vb-tag">Kale</span><span class="mp-vb-tag">Cherry tomatoes</span><span class="mp-vb-tag">Spring onions</span><span class="mp-vb-tag mp-bean-tag">Chickpeas</span></div>
+  <div class="mp-ing-title">Ingredients (per 2 servings / prep batch)</div>
+  <div class="mp-ing-grid"><div class="mp-ing-row"><span class="mp-ing-name">White fish fillets (cod/haddock)</span><span class="mp-ing-qty">2 large (~340g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Pasta (spaghetti/linguine)</span><span class="mp-ing-qty">250g dry</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chickpeas</span><span class="mp-ing-qty">1 tin, drained (~240g)</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spinach</span><span class="mp-ing-qty">3 large handfuls</span></div><div class="mp-ing-row"><span class="mp-ing-name">Kale</span><span class="mp-ing-qty">1 handful, shredded</span></div><div class="mp-ing-row"><span class="mp-ing-name">Cherry tomatoes</span><span class="mp-ing-qty">large handful, halved</span></div><div class="mp-ing-row"><span class="mp-ing-name">Spring onions</span><span class="mp-ing-qty">4, sliced</span></div><div class="mp-ing-row"><span class="mp-ing-name">Garlic</span><span class="mp-ing-qty">4 cloves, sliced thin</span></div><div class="mp-ing-row"><span class="mp-ing-name">Lemon</span><span class="mp-ing-qty">1, zest & juice</span></div><div class="mp-ing-row"><span class="mp-ing-name">Olive oil</span><span class="mp-ing-qty">3 tbsp</span></div><div class="mp-ing-row"><span class="mp-ing-name">Chilli flakes</span><span class="mp-ing-qty">pinch</span></div><div class="mp-ing-row"><span class="mp-ing-name">Salt & pepper</span><span class="mp-ing-qty">to taste</span></div></div>
+  <div class="mp-ing-title">Method</div>
+  <ol class="mp-steps"><li>Preheat oven 190°C. Season fish, bake 15 min until flaky.</li><li>Cook pasta. Reserve ½ cup pasta water before draining.</li><li>Heat olive oil, fry garlic & chilli 1 min. Add cherry tomatoes, cook 2 min.</li><li>Add chickpeas, spinach, kale. Stir until wilted. Add pasta water to loosen.</li><li>Toss pasta in sauce. Flake fish on top. Portion into containers. 3 days fridge (fish).</li></ol>
+  <div class="mp-meal-note mt">🥊 Muay Thai dinner — light, clean, easy to digest around training.</div>
+</div>
+</div>
+</div>
+
+<div class="mp-panel" id="mp_prep">
+  <div class="section-divider" style="margin-bottom:.7rem">Sunday Prep — 12 Meals for the Week</div>
+  <div class="wu-page" style="padding:.9rem 1rem;margin-bottom:1rem">
+    <div class="prep-step-row"><div class="prep-step-num">1</div><div><strong>Check the week rotation</strong> (A, B or C) and pull the two meals for that week.<div style="font-size:.7rem;color:var(--muted)">2 min</div></div></div>
+    <div class="prep-step-row"><div class="prep-step-num">2</div><div><strong>Rice or pasta</strong> — cook a big batch. 1kg rice or 800g pasta dry weight covers both meals for the week.<div style="font-size:.7rem;color:var(--muted)">25–35 min</div></div></div>
+    <div class="prep-step-row"><div class="prep-step-num">3</div><div><strong>Protein</strong> — prep both proteins at the same time. Two oven shelves if tray bake + fish, two pans if two mince-based meals.<div style="font-size:.7rem;color:var(--muted)">25–35 min</div></div></div>
+    <div class="prep-step-row"><div class="prep-step-num">4</div><div><strong>Veg</strong> — roast or steam alongside protein. Broccoli, peppers, kale can go on the same tray or in a steamer.<div style="font-size:.7rem;color:var(--muted)">20–25 min</div></div></div>
+    <div class="prep-step-row"><div class="prep-step-num">5</div><div><strong>Assemble &amp; portion</strong> — 6 containers per meal = 12 total. Stack in fridge.<div style="font-size:.7rem;color:var(--muted)">10–15 min</div></div></div>
+    <div class="prep-step-row"><div class="prep-step-num">📌</div><div><strong>Fish meals (3 &amp; 6)</strong> — keep up to 3 days. Prep fish mid-week if eating Thu–Sat rather than storing from Sunday.</div></div>
+  </div>
+  <div class="section-divider" style="margin-bottom:.7rem">December Schedule</div>
+  <div class="wu-page" style="padding:.9rem 1rem"><div class="prep-step-row">
+<div class="prep-step-num" style="background:var(--purple);border-color:var(--purple);color:#fff;font-size:.65rem">A</div>
+<div><strong>Week 1 — Sat 6 – Fri 12 Dec</strong><br>
+<span style="color:var(--muted);font-size:.75rem">Lunch: #1 Spiced Chicken Tray Bake &nbsp;·&nbsp; Dinner: #3 Baked Salmon & Couscous</span></div>
+</div><div class="prep-step-row">
+<div class="prep-step-num" style="background:var(--purple);border-color:var(--purple);color:#fff;font-size:.65rem">B</div>
+<div><strong>Week 2 — Sat 13 – Fri 19 Dec</strong><br>
+<span style="color:var(--muted);font-size:.75rem">Lunch: #4 Thai Coconut Chicken Rice &nbsp;·&nbsp; Dinner: #2 Beef Mince Bolognese</span></div>
+</div><div class="prep-step-row">
+<div class="prep-step-num" style="background:var(--purple);border-color:var(--purple);color:#fff;font-size:.65rem">C</div>
+<div><strong>Week 3 — Sat 20 – Fri 26 Dec</strong><br>
+<span style="color:var(--muted);font-size:.75rem">Lunch: #6 White Fish & Spinach Pasta &nbsp;·&nbsp; Dinner: #5 Chilli Con Carne</span></div>
+</div><div class="prep-step-row">
+<div class="prep-step-num" style="background:var(--purple);border-color:var(--purple);color:#fff;font-size:.65rem">A</div>
+<div><strong>Week 4 — Sat 27 Dec – Fri 2 Jan</strong><br>
+<span style="color:var(--muted);font-size:.75rem">Lunch: #1 Spiced Chicken Tray Bake &nbsp;·&nbsp; Dinner: #3 Baked Salmon & Couscous</span></div>
+</div></div>
+</div>
+
+<div class="mp-panel" id="mp_cals">
+  <div class="section-divider" style="margin-bottom:.7rem">Daily Calorie Breakdown</div>
+  <div class="mp-cal-info"><strong style="color:var(--white)">Your stats (Dec):</strong> Age 21 · Male · 77kg → 83kg target · Very active (4× gym + 2× Muay Thai, some double days)<br>BMR ~1,800 kcal · TDEE ~3,100–3,400 kcal (spikes on double days) · Bulk: <strong style="color:var(--cyan-lt)">3,500 kcal target ✓</strong></div>
+  <div class="mp-day-grid">
+    <div class="mp-day-card"><div class="mp-day-label">Early work day (single session)</div><div class="mp-day-kcal" style="color:var(--cyan-lt)">~3,500 kcal</div><div class="mp-day-note">Toast ~500 · Shake 750 · Lunch ~800 · Dinner ~800 · Extras ~650</div></div>
+    <div class="mp-day-card"><div class="mp-day-label">Double training day</div><div class="mp-day-kcal" style="color:var(--orange-lt)">~3,700–3,800</div><div class="mp-day-note">Push an extra 200–300 kcal — bigger rice portion or extra snack. TDEE spikes on these days.</div></div>
+    <div class="mp-day-card"><div class="mp-day-label">Late / day off</div><div class="mp-day-kcal" style="color:var(--green)">~3,500 kcal</div><div class="mp-day-note">Eggs &amp; toast ~650 · Shake 750 · Lunch ~800 · Dinner ~800 · Extras ~500</div></div>
+    <div class="mp-day-card"><div class="mp-day-label">Muay Thai evening</div><div class="mp-day-kcal" style="color:var(--purple-lt)">~3,500 kcal</div><div class="mp-day-note">Eat lunch well. Keep dinner light (fish meal). Eat dinner after the session, not right before.</div></div>
+  </div>
+  <div class="section-divider" style="margin:1rem 0 .7rem">Meal Calorie Estimates</div>
+  <div class="wu-page" style="padding:.9rem 1rem">
+<div class="prep-step-row"><div class="prep-step-num" style="background:#4a9eff;border-color:#4a9eff;color:#fff;font-size:.7rem">1</div><div><strong>Spiced Chicken Tray Bake</strong><div style="font-size:.72rem;color:var(--muted)">~800 kcal · Protein ~68g · Carbs ~85g · Fat ~18g</div></div></div><div class="prep-step-row"><div class="prep-step-num" style="background:#e05c5c;border-color:#e05c5c;color:#fff;font-size:.7rem">2</div><div><strong>Beef Mince Bolognese</strong><div style="font-size:.72rem;color:var(--muted)">~820 kcal · Protein ~70g · Carbs ~88g · Fat ~22g</div></div></div><div class="prep-step-row"><div class="prep-step-num" style="background:#f4845f;border-color:#f4845f;color:#fff;font-size:.7rem">3</div><div><strong>Baked Salmon & Couscous</strong><div style="font-size:.72rem;color:var(--muted)">~780 kcal · Protein ~62g · Carbs ~76g · Fat ~28g</div></div></div><div class="prep-step-row"><div class="prep-step-num" style="background:#4a9eff;border-color:#4a9eff;color:#fff;font-size:.7rem">4</div><div><strong>Thai Coconut Chicken Rice</strong><div style="font-size:.72rem;color:var(--muted)">~810 kcal · Protein ~65g · Carbs ~88g · Fat ~26g</div></div></div><div class="prep-step-row"><div class="prep-step-num" style="background:#e05c5c;border-color:#e05c5c;color:#fff;font-size:.7rem">5</div><div><strong>Chilli Con Carne</strong><div style="font-size:.72rem;color:var(--muted)">~830 kcal · Protein ~68g · Carbs ~88g · Fat ~20g</div></div></div><div class="prep-step-row"><div class="prep-step-num" style="background:#f4845f;border-color:#f4845f;color:#fff;font-size:.7rem">6</div><div><strong>White Fish & Spinach Pasta</strong><div style="font-size:.72rem;color:var(--muted)">~770 kcal · Protein ~60g · Carbs ~84g · Fat ~22g</div></div></div>
+  </div>
+</div>
+
 </div></div>
 <div id="alex_DecW1Sat" class="session">
 <div class="session-card">
@@ -5964,6 +6270,20 @@ function restoreCals(){
   if(h){document.getElementById('calHeight').value=h;}
   if(age){document.getElementById('calAge').value=age;}
   if(w||h||age)calcCals();
+}
+/* ─── MEAL PLAN ─── */
+function mpTab(t){
+  ['rotation','meals','prep','cals'].forEach(function(id){
+    var p=document.getElementById('mp_'+id);
+    if(p)p.classList.toggle('active',id===t);
+  });
+  document.querySelectorAll('.mp-tab').forEach(function(b,i){
+    b.classList.toggle('active',['rotation','meals','prep','cals'][i]===t);
+  });
+}
+function toggleMpMeal(id){
+  var c=document.getElementById('mpcard_'+id);
+  if(c)c.classList.toggle('open');
 }
 
 /* ─── RESTORE ON LOAD ─── */
