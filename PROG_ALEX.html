@@ -76,6 +76,10 @@ nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 2r
 .list-row td{color:var(--muted);font-style:italic;font-size:.78rem}
 .list-row .ex-name-btn{color:var(--muted);font-style:normal;font-weight:500;font-size:.78rem}
 .list-row .ex-name-btn::after{display:none}
+.note-wrap{margin-top:.4rem}
+.note-ta{width:100%;min-width:160px;max-width:280px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:.7rem;font-family:inherit;padding:.3rem .45rem;resize:vertical;min-height:36px;line-height:1.5;outline:none;transition:border-color .15s}
+.note-ta:focus{border-color:var(--purple-lt);color:var(--white)}
+.note-ta::placeholder{color:var(--border)}
 .wu-page{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.5rem;max-width:700px}
 .wu-page h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.06em;margin-bottom:1rem}
 .wu-block{margin-bottom:1.2rem}
@@ -111,10 +115,11 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 <div class="wu-block"><h3>Weight Targets</h3>
 <div class="stats-grid">
 <div class="stat-card"><div class="stat-label">Start</div><div class="stat-val">77<span class="stat-unit">kg</span></div></div>
-<div class="stat-card"><div class="stat-label">End Dec</div><div class="stat-val">80<span class="stat-unit">kg</span></div></div>
-<div class="stat-card"><div class="stat-label">End Jan</div><div class="stat-val">82<span class="stat-unit">kg</span></div></div>
-<div class="stat-card"><div class="stat-label">End Feb</div><div class="stat-val">85<span class="stat-unit">kg</span></div></div>
-<div class="stat-card"><div class="stat-label">End Apr</div><div class="stat-val">90<span class="stat-unit">kg</span></div></div>
+<div class="stat-card"><div class="stat-label">End Dec</div><div class="stat-val">83<span class="stat-unit">kg</span></div></div>
+<div class="stat-card"><div class="stat-label">End Jan</div><div class="stat-val">86<span class="stat-unit">kg</span></div></div>
+<div class="stat-card"><div class="stat-label">End Feb</div><div class="stat-val">89<span class="stat-unit">kg</span></div></div>
+<div class="stat-card"><div class="stat-label">End Mar</div><div class="stat-val">91.5<span class="stat-unit">kg</span></div></div>
+<div class="stat-card"><div class="stat-label">End Apr</div><div class="stat-val">94<span class="stat-unit">kg</span></div></div>
 </div></div>
 <div class="wu-block"><h3>Weekly Split</h3>
 <div style="font-size:.82rem;line-height:2;color:var(--muted)">
@@ -5116,8 +5121,30 @@ Goal: Muscle mass · Strength &amp; Power · Maintain athleticism
 
 </div>
 <script>
+/* ── Storage helpers ────────────────────────────────────────────────────────
+   Keys are built as:  abp_alex_{setKey}  where setKey = exKey + '_s1' etc.
+   exKey format:  alex_DecW1Tue_shp   (client _ session _ exShort)
+   exShort is the last segment(s) after the second underscore.
+   For cross-week lookup we match any key that shares the same exShort
+   and belongs to a DIFFERENT session than the current one.
+─────────────────────────────────────────────────────────────────────────── */
 var STORE = 'abp_alex_';
-function sk(k){return STORE+k;}
+
+/* Returns the exercise short key from a full exKey */
+function exShort(exKey){
+  /* exKey: alex_DecW1Tue_shp  →  shp
+     could also be: alex_DecW1Sun_slwb  →  slwb */
+  var idx = exKey.indexOf('_');          /* after 'alex' */
+  idx = exKey.indexOf('_', idx+1);      /* after session segment */
+  return idx>=0 ? exKey.slice(idx+1) : exKey;
+}
+
+/* Returns the session segment from a full exKey */
+function sessOf(exKey){
+  var a = exKey.indexOf('_');
+  var b = exKey.indexOf('_', a+1);
+  return exKey.slice(a+1, b);  /* e.g. DecW1Tue */
+}
 
 function showSess(id){
   document.querySelectorAll('.session').forEach(function(s){s.classList.remove('active');});
@@ -5145,14 +5172,19 @@ document.addEventListener('click',function(e){
 });
 function selectVariation(exKey,name,el){
   var btn=document.getElementById(exKey+'_namebtn');
-  if(btn)btn.firstChild.textContent=name;
+  if(btn){
+    /* Button has a text node child — update it safely */
+    var tn=btn.childNodes[0];
+    if(tn&&tn.nodeType===3)tn.nodeValue=name;
+    else btn.setAttribute('data-name',name);
+  }
   var dd=document.getElementById(exKey+'_dd');
   if(dd){
     dd.querySelectorAll('.variation-opt').forEach(function(o){o.classList.remove('active');});
     el.classList.add('active');
     dd.classList.remove('open');
   }
-  localStorage.setItem(sk(exKey+'_var'),name);
+  localStorage.setItem(STORE+exKey+'_var',name);
 }
 
 /* Set logging */
@@ -5170,11 +5202,10 @@ function onSetInput(exKey,setKey){
   var rpEl=document.getElementById(setKey+'_rp');
   if(!kgEl||!rpEl)return;
   if(kgEl.value&&rpEl.value){
-    var rec={kg:parseFloat(kgEl.value),rp:parseInt(rpEl.value),t:Date.now()};
-    localStorage.setItem(sk(setKey),JSON.stringify(rec));
+    var rec={kg:parseFloat(kgEl.value),rp:parseInt(rpEl.value),t:Date.now(),sess:sessOf(exKey)};
+    localStorage.setItem(STORE+setKey, JSON.stringify(rec));
     var sv=document.getElementById(setKey+'_saved');
     if(sv){sv.classList.add('show');setTimeout(function(){sv.classList.remove('show');},1500);}
-    updateLastCell(exKey);
   }
 }
 
@@ -5182,29 +5213,31 @@ function handleEnter(e,exKey,setKey){
   if(e.key==='Enter'){e.preventDefault();onSetInput(exKey,setKey);}
 }
 
-/* Find the best (highest) weight logged for this exercise name across ALL sessions */
+/* Find the best weight logged for this exercise SHORT KEY across all OTHER sessions.
+   "Best" = most recent session, then highest kg within that session. */
 function getBestWeightForEx(exKey){
-  /* exKey e.g. alex_DecW1Tue_shp — strip week/day to get exercise base */
-  /* We store by full setKey so scan all keys for matching exercise suffix */
-  var parts=exKey.split('_');
-  /* parts: alex, DecW1Tue, shp — we match on the last part(s) */
-  var exSuffix=parts.slice(2).join('_'); /* e.g. shp or slwb */
+  var short = exShort(exKey);           /* e.g. 'shp' */
+  var curSess = sessOf(exKey);          /* e.g. 'DecW2Tue' */
+  /* Pattern: STORE + 'alex_' + {any sess} + '_' + short + '_s{n}' */
+  var suffix = '_'+short+'_s';
   var best=null;
   var bestT=0;
   for(var i=0;i<localStorage.length;i++){
     var k=localStorage.key(i);
     if(!k||k.indexOf(STORE)!==0)continue;
-    var kk=k.slice(STORE.length); /* strip prefix */
-    /* Match: contains our exSuffix and ends in _s1/_s2/_s3 */
-    if(kk.indexOf(exSuffix)<0)continue;
-    if(!/_s\d+$/.test(kk))continue;
-    /* Make sure it's not from the CURRENT session */
-    if(kk.indexOf(exKey)===0)continue;
+    var inner=k.slice(STORE.length);    /* e.g. alex_DecW1Tue_shp_s1 */
+    /* Must end in _s{digit} */
+    if(!/_s\d+$/.test(inner))continue;
+    /* Must contain our exercise suffix */
+    if(inner.indexOf(suffix)<0)continue;
+    /* Must NOT be from the current session */
+    if(inner.indexOf('_'+curSess+'_')>=0)continue;
     try{
-      var d=JSON.parse(localStorage.getItem(k));
+      var raw=localStorage.getItem(k);
+      if(!raw)continue;
+      var d=JSON.parse(raw);
       if(d&&d.kg&&d.rp){
         if(d.t>bestT){bestT=d.t;best=d;}
-        if(!best||d.kg>best.kg)best=d;
       }
     }catch(e2){}
   }
@@ -5224,45 +5257,84 @@ function showLastSession(exKey){
   }
 }
 
-function updateLastCell(exKey){
-  /* After saving, don't update last cell — it shows previous sessions only */
-}
-
-/* Load saved values back into inputs for current session (so you see what you logged) */
+/* Load saved values back into inputs for current session */
 function loadSetsForEx(exKey){
   var grid=document.getElementById(exKey+'_grid');
   if(!grid)return;
-  var inputs=grid.querySelectorAll('input');
-  inputs.forEach(function(inp){
-    var id=inp.id; /* e.g. alex_DecW1Tue_shp_s1_kg */
+  grid.querySelectorAll('input[type="number"]').forEach(function(inp){
+    var id=inp.id;
     var setKey=id.replace(/_kg$/,'').replace(/_rp$/,'');
-    var saved=localStorage.getItem(sk(setKey));
-    if(saved){
-      var d=JSON.parse(saved);
-      if(id.endsWith('_kg')&&d.kg)inp.value=d.kg;
-      if(id.endsWith('_rp')&&d.rp)inp.value=d.rp;
+    var raw=localStorage.getItem(STORE+setKey);
+    if(raw){
+      try{
+        var d=JSON.parse(raw);
+        if(id.slice(-3)==='_kg'&&d.kg)inp.value=d.kg;
+        if(id.slice(-3)==='_rp'&&d.rp)inp.value=d.rp;
+      }catch(e){}
     }
   });
 }
 
-/* Restore variation selections on page load */
+/* Restore variation selections and session notes on page load */
 function restoreVariations(){
   document.querySelectorAll('[id$="_namebtn"]').forEach(function(btn){
     var exKey=btn.id.replace('_namebtn','');
-    var saved=localStorage.getItem(sk(exKey+'_var'));
+    var saved=localStorage.getItem(STORE+exKey+'_var');
     if(saved){
-      btn.firstChild?btn.firstChild.textContent=saved:null;
+      var tn=btn.childNodes[0];
+      if(tn&&tn.nodeType===3)tn.nodeValue=saved;
       var dd=document.getElementById(exKey+'_dd');
       if(dd){
         dd.querySelectorAll('.variation-opt').forEach(function(o){
-          o.classList.toggle('active',o.textContent===saved);
+          o.classList.toggle('active',o.textContent.trim()===saved.trim());
         });
       }
     }
   });
+  /* Restore session notes */
+  document.querySelectorAll('textarea[data-notekey]').forEach(function(ta){
+    var val=localStorage.getItem(STORE+ta.getAttribute('data-notekey'));
+    if(val)ta.value=val;
+  });
+}
+
+function saveNote(noteKey,val){
+  localStorage.setItem(STORE+noteKey,val);
+}
+
+/* Inject note textareas into every logged exercise row's notes cell */
+function injectNoteFields(){
+  document.querySelectorAll('[id$="_row"]').forEach(function(row){
+    /* Only logged rows have an _btn element */
+    var exKey=row.id.replace('_row','');
+    if(!document.getElementById(exKey+'_btn'))return;
+    var cells=row.querySelectorAll('td');
+    var noteCell=cells[cells.length-1]; /* last td = notes */
+    if(!noteCell||noteCell.querySelector('textarea'))return;
+    var noteKey=exKey+'_note';
+    var staticText=noteCell.textContent.trim();
+    var hint=document.createElement('div');
+    hint.style.cssText='font-size:.7rem;color:var(--muted);margin-bottom:.25rem;line-height:1.5';
+    hint.textContent=staticText;
+    var ta=document.createElement('textarea');
+    ta.className='note-ta';
+    ta.setAttribute('placeholder','How did it feel?');
+    ta.setAttribute('data-notekey',noteKey);
+    ta.setAttribute('rows','2');
+    ta.addEventListener('input',function(){saveNote(noteKey,ta.value);});
+    var saved=localStorage.getItem(STORE+noteKey);
+    if(saved)ta.value=saved;
+    noteCell.textContent='';
+    var wrap=document.createElement('div');
+    wrap.className='note-wrap';
+    wrap.appendChild(hint);
+    wrap.appendChild(ta);
+    noteCell.appendChild(wrap);
+  });
 }
 
 document.addEventListener('DOMContentLoaded',function(){
+  injectNoteFields();
   restoreVariations();
   if(window.abAuth){
     window.abAuth.onAuthChange(function(user){
