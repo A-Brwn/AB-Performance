@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Tasleem — AB Performance</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{--bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--white:#f0f0f5;--muted:#6b6b80;--border:#2a2a38;--purple:#7c3aed;--purple-lt:#a78bfa;--green:#22c55e;--red:#ef4444;--orange:#f97316;--orange-lt:#fdba74;--cyan:#06b6d4;--cyan-lt:#67e8f9;--rose:#f43f5e;--rose-lt:#fda4af}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -14,26 +13,7 @@ nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 2r
 .logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.08em;color:var(--white);cursor:pointer}
 .logo span{color:var(--purple-lt)}
 .nav-right{display:flex;align-items:center;gap:.8rem;font-size:.8rem}
-#navUserLabel{color:var(--rose-lt);font-weight:600;display:none}
-#navLoginBtn{color:var(--muted);padding:.3rem .8rem;border:1px solid var(--border);border-radius:4px;text-decoration:none;cursor:pointer;background:none}
-#navLogoutBtn{color:var(--muted);cursor:pointer;display:none;font-size:.8rem}
-/* Gate overlay — hidden by default; shown only if no valid session */
-#authGate{position:fixed;inset:0;background:rgba(10,10,15,.97);z-index:9999;display:none;align-items:center;justify-content:center}
-#authGate.visible{display:flex}
-.gate-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:2rem;width:100%;max-width:360px}
-.gate-box h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;margin-bottom:.3rem}
-.gate-box p{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem}
-.gate-field{margin-bottom:1rem}
-.gate-field label{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:.35rem}
-.gate-field input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:.88rem;padding:.6rem .8rem;outline:none;transition:border-color .15s}
-.gate-field input:focus{border-color:var(--rose-lt)}
-.gate-submit{width:100%;background:var(--rose);border:none;border-radius:6px;color:#fff;font-size:.85rem;font-weight:700;padding:.7rem;cursor:pointer;margin-top:.5rem;letter-spacing:.04em;transition:opacity .15s}
-.gate-submit:hover{opacity:.85}
-.gate-err{font-size:.75rem;color:var(--red);margin-top:.6rem;display:none}
-.gate-err.show{display:block}
-.gate-close{position:absolute;top:1rem;right:1rem;background:none;border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:.75rem;padding:.3rem .6rem;cursor:pointer}
-.gate-close:hover{color:var(--white);border-color:var(--muted)}
-.gate-box{position:relative}
+#navUserLabel{color:var(--rose-lt);font-weight:600}
 /* Nav */
 .prog-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.5rem .8rem;display:flex;flex-wrap:nowrap;gap:.3rem;position:sticky;top:49px;z-index:99;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .prog-nav::-webkit-scrollbar{display:none}
@@ -106,29 +86,11 @@ nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 2r
 </style>
 </head>
 <body>
-<div id="authGate">
-  <div class="gate-box">
-    <button class="gate-close" onclick="hideGate()" title="Close">✕ Close</button>
-    <h2>AB<span style="color:var(--rose-lt)">Performance</span></h2>
-    <p>Tasleem's Exercise Library · Please log in to continue</p>
-    <div class="gate-field">
-      <label>Email</label>
-      <input type="email" id="gateEmail" placeholder="your@email.com" autocomplete="email">
-    </div>
-    <div class="gate-field">
-      <label>Password</label>
-      <input type="password" id="gatePass" placeholder="••••••••" autocomplete="current-password">
-    </div>
-    <button class="gate-submit" onclick="doLogin()">Log In</button>
-    <div class="gate-err" id="gateErr"></div>
-  </div>
-</div>
+
 <nav>
   <div class="logo" onclick="window.location.href='index.html'">AB<span>Performance</span></div>
   <div class="nav-right">
-    <span id="navUserLabel"></span>
-    <button id="navLoginBtn" onclick="showGate()">Login</button>
-    <span id="navLogoutBtn" onclick="doLogout()">Logout</span>
+    <span id="navUserLabel">Tasleem</span>
   </div>
 </nav>
 <div class="prog-nav"><button class="nav-btn active" onclick="showSess('tasleem_INFO')">Overview</button><button class="nav-btn" onclick="showSess('tasleem_UPPER')">Upper<span>Body</span></button><button class="nav-btn lower" onclick="showSess('tasleem_LOWER')">Lower<span>Body</span></button></div>
@@ -1210,68 +1172,7 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 </table></div>
 </div></div>
 </div>
-<script>window._SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmdXJ3eGxjaHNuaGhxd3JxemN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2MDU4MjQsImV4cCI6MjA5NzE4MTgyNH0.tFCsOkaLPNElDoPdsWkbptup_BUisIqSTeYP2UrdOlE';</script>
 <script>
-/* ── Auth ── */
-var SUPABASE_URL = 'https://yfurwxlchsnhhqwrqzcz.supabase.co';
-var _sb = null;
-function getSB(){
-  if(!_sb && window.supabase){_sb = window.supabase.createClient(SUPABASE_URL, window._SUPABASE_ANON_KEY || '');}
-  return _sb;
-}
-
-/* Allowed email for this page */
-var ALLOWED_EMAIL = 'tasleemshah.2020@gmail.com';
-
-function showGate(){document.getElementById('authGate').classList.add('visible');}
-function hideGate(){document.getElementById('authGate').classList.remove('visible');}
-
-async function doLogin(){
-  var email = document.getElementById('gateEmail').value.trim().toLowerCase();
-  var pass  = document.getElementById('gatePass').value;
-  var err   = document.getElementById('gateErr');
-  err.classList.remove('show');
-  if(!email||!pass){err.textContent='Please enter email and password.';err.classList.add('show');return;}
-  if(email !== ALLOWED_EMAIL.toLowerCase()){err.textContent='This programme belongs to Tasleem. Use your own login link.';err.classList.add('show');return;}
-  var sb = getSB();
-  if(!sb){err.textContent='Auth not available — try refreshing.';err.classList.add('show');return;}
-  var {data,error} = await sb.auth.signInWithPassword({email:email,password:pass});
-  if(error){err.textContent=error.message||'Login failed.';err.classList.add('show');return;}
-  onAuthed(data.user);
-}
-
-function onAuthed(user){
-  hideGate();
-  var label=document.getElementById('navUserLabel');
-  var loginBtn=document.getElementById('navLoginBtn');
-  var logoutBtn=document.getElementById('navLogoutBtn');
-  if(label){label.textContent=user.email.split('@')[0];label.style.display='inline';}
-  if(loginBtn)loginBtn.style.display='none';
-  if(logoutBtn)logoutBtn.style.display='inline';
-}
-
-async function checkSession(){
-  var sb=getSB();
-  if(!sb){showGate();return;}
-  var {data} = await sb.auth.getSession();
-  if(data&&data.session&&data.session.user){
-    var u=data.session.user;
-    if(u.email&&u.email.toLowerCase()===ALLOWED_EMAIL.toLowerCase()){onAuthed(u);}
-    else{showGate();}
-  } else {showGate();}
-}
-
-async function doLogout(){
-  var sb=getSB();
-  if(sb)await sb.auth.signOut();
-  showGate();
-  var label=document.getElementById('navUserLabel');
-  var loginBtn=document.getElementById('navLoginBtn');
-  var logoutBtn=document.getElementById('navLogoutBtn');
-  if(label)label.style.display='none';
-  if(loginBtn)loginBtn.style.display='inline';
-  if(logoutBtn)logoutBtn.style.display='none';
-}
 
 /* ── Storage ── */
 var ABP = 'ABP_';
@@ -1349,8 +1250,6 @@ document.addEventListener('click',function(e){
     document.querySelectorAll('.variation-dropdown.open').forEach(function(dd){dd.classList.remove('open');});
 });
 document.addEventListener('DOMContentLoaded',function(){
-  document.getElementById('gatePass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
-  checkSession();
   showSess('tasleem_INFO');
 });
 </script>
