@@ -17,9 +17,9 @@ nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 2r
 #navUserLabel{color:var(--rose-lt);font-weight:600;display:none}
 #navLoginBtn{color:var(--muted);padding:.3rem .8rem;border:1px solid var(--border);border-radius:4px;text-decoration:none;cursor:pointer;background:none}
 #navLogoutBtn{color:var(--muted);cursor:pointer;display:none;font-size:.8rem}
-/* Gate overlay */
-#authGate{position:fixed;inset:0;background:rgba(10,10,15,.97);z-index:9999;display:flex;align-items:center;justify-content:center}
-#authGate.hidden{display:none}
+/* Gate overlay — hidden by default; shown only if no valid session */
+#authGate{position:fixed;inset:0;background:rgba(10,10,15,.97);z-index:9999;display:none;align-items:center;justify-content:center}
+#authGate.visible{display:flex}
 .gate-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:2rem;width:100%;max-width:360px}
 .gate-box h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;margin-bottom:.3rem}
 .gate-box p{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem}
@@ -31,6 +31,9 @@ nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 2r
 .gate-submit:hover{opacity:.85}
 .gate-err{font-size:.75rem;color:var(--red);margin-top:.6rem;display:none}
 .gate-err.show{display:block}
+.gate-close{position:absolute;top:1rem;right:1rem;background:none;border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:.75rem;padding:.3rem .6rem;cursor:pointer}
+.gate-close:hover{color:var(--white);border-color:var(--muted)}
+.gate-box{position:relative}
 /* Nav */
 .prog-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.5rem .8rem;display:flex;flex-wrap:nowrap;gap:.3rem;position:sticky;top:49px;z-index:99;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .prog-nav::-webkit-scrollbar{display:none}
@@ -112,6 +115,7 @@ nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 2r
 <body>
 <div id="authGate">
   <div class="gate-box">
+    <button class="gate-close" onclick="hideGate()" title="Close">✕ Close</button>
     <h2>AB<span style="color:var(--rose-lt)">Performance</span></h2>
     <p>Tasleem's Exercise Library · Please log in to continue</p>
     <div class="gate-field">
@@ -1267,7 +1271,7 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 </table></div>
 </div></div>
 </div>
-<script>window._SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmdXJ3eGxjaHNuaGhxd3JxemN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjM4MjI3NjMsImV4cCI6MjAzOTM5ODc2M30.f36P5NkjSFn2MBpfUMYfU8GF1MJ_PTYP2G0HqiQGCkE';</script>
+<script>window._SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmdXJ3eGxjaHNuaGhxd3JxemN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2MDU4MjQsImV4cCI6MjA5NzE4MTgyNH0.tFCsOkaLPNElDoPdsWkbptup_BUisIqSTeYP2UrdOlE';</script>
 <script>
 /* ── Auth ── */
 var SUPABASE_URL = 'https://yfurwxlchsnhhqwrqzcz.supabase.co';
@@ -1280,8 +1284,8 @@ function getSB(){
 /* Allowed email for this page */
 var ALLOWED_EMAIL = 'tasleemshah.2020@gmail.com';
 
-function showGate(){document.getElementById('authGate').classList.remove('hidden');}
-function hideGate(){document.getElementById('authGate').classList.add('hidden');}
+function showGate(){document.getElementById('authGate').classList.add('visible');}
+function hideGate(){document.getElementById('authGate').classList.remove('visible');}
 
 async function doLogin(){
   var email = document.getElementById('gateEmail').value.trim().toLowerCase();
@@ -1289,7 +1293,7 @@ async function doLogin(){
   var err   = document.getElementById('gateErr');
   err.classList.remove('show');
   if(!email||!pass){err.textContent='Please enter email and password.';err.classList.add('show');return;}
-  if(email !== ALLOWED_EMAIL){err.textContent='This programme belongs to Tasleem. Use your own login link.';err.classList.add('show');return;}
+  if(email !== ALLOWED_EMAIL.toLowerCase()){err.textContent='This programme belongs to Tasleem. Use your own login link.';err.classList.add('show');return;}
   var sb = getSB();
   if(!sb){err.textContent='Auth not available — try refreshing.';err.classList.add('show');return;}
   var {data,error} = await sb.auth.signInWithPassword({email:email,password:pass});
@@ -1313,7 +1317,7 @@ async function checkSession(){
   var {data} = await sb.auth.getSession();
   if(data&&data.session&&data.session.user){
     var u=data.session.user;
-    if(u.email&&u.email.toLowerCase()===ALLOWED_EMAIL){onAuthed(u);}
+    if(u.email&&u.email.toLowerCase()===ALLOWED_EMAIL.toLowerCase()){onAuthed(u);}
     else{showGate();}
   } else {showGate();}
 }
