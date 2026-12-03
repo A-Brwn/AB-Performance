@@ -73,26 +73,19 @@ nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 2r
 .custom-ex-input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--white);font-size:.78rem;padding:.28rem .5rem;outline:none}
 .custom-ex-input:focus{border-color:var(--rose-lt)}
 .custom-ex-btn{background:var(--rose);border:none;border-radius:4px;color:#fff;font-size:.72rem;padding:.28rem .6rem;cursor:pointer;white-space:nowrap}
-.last-cell{color:var(--green);font-weight:600;font-size:.75rem;min-width:100px}
-.last-cell.empty{color:var(--muted);font-weight:400}
-.reps-cell{color:var(--muted);font-size:.78rem;white-space:nowrap}
-.notes-cell{font-size:.72rem;color:var(--muted);line-height:1.6;min-width:160px;max-width:260px}
-.note-hint{font-size:.7rem;color:var(--muted);margin-bottom:.3rem;line-height:1.5}
-.note-ta{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:.7rem;font-family:inherit;padding:.3rem .45rem;resize:vertical;min-height:38px;line-height:1.5;outline:none;transition:border-color .15s;margin-top:.25rem}
-.note-ta:focus{border-color:var(--rose-lt);color:var(--white)}
-.note-ta::placeholder{color:var(--border)}
-.expand-btn{background:none;border:1px solid var(--border);border-radius:3px;color:var(--muted);font-size:.6rem;padding:.12rem .35rem;cursor:pointer;margin-left:.35rem;transition:all .15s;white-space:nowrap}
-.expand-btn:hover,.expand-btn.open{border-color:var(--rose-lt);color:var(--rose-lt);background:rgba(244,63,94,.08)}
-.sets-grid{display:none;flex-direction:column;gap:.35rem;padding:.5rem 0 .2rem}
-.sets-grid.open{display:flex}
-.set-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.set-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;min-width:50px}
+.reps-cell{color:var(--rose-lt);font-size:.8rem;font-weight:600;white-space:nowrap;min-width:100px}
+.notes-cell{font-size:.75rem;color:var(--muted);line-height:1.6;min-width:200px;max-width:340px}
+.static-note{font-size:.73rem;color:var(--muted);line-height:1.6}
+.log-cell{min-width:180px}
+.set-rows{display:flex;flex-direction:column;gap:.35rem}
+.set-row{display:flex;align-items:center;gap:.4rem}
+.set-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;min-width:38px}
 .set-inputs{display:flex;gap:.3rem;align-items:center}
-.set-inputs input{width:52px;padding:.3rem;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-size:.78rem;text-align:center;outline:none;transition:border-color .15s}
+.set-inputs input{width:50px;padding:.28rem;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--white);font-size:.78rem;text-align:center;outline:none;transition:border-color .15s}
 .set-inputs input:focus{border-color:var(--rose-lt)}
-.set-inputs span{font-size:.62rem;color:var(--muted)}
-.set-saved{font-size:.62rem;color:var(--green);margin-left:.3rem;display:none}
-.set-saved.show{display:inline}
+.set-inputs span{font-size:.6rem;color:var(--muted)}
+.set-saved{font-size:.6rem;color:var(--green);margin-left:.2rem;opacity:0;transition:opacity .2s}
+.set-saved.show{opacity:1}
 .section-divider{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.4rem .75rem;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
 .section-divider.upper{color:var(--rose-lt)}
 .section-divider.lower{color:var(--cyan-lt)}
@@ -196,7 +189,7 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 </div>
 <div class="table-wrap"><table class="ex-table">
 <thead><tr>
-<th>Exercise</th><th>Last Session</th><th>Target</th><th>Notes</th>
+<th>Exercise</th><th>Target</th><th>Log Sets</th><th>Coaching Notes</th>
 </tr></thead>
 <tbody><tr><td colspan="4" class="section-divider upper">Chest</td></tr><tr id="tasleem_UPPER_cp_row">
 <td class="ex-cell">
@@ -207,36 +200,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_cp')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_cp_btn" onclick="toggleSets('tasleem_UPPER_cp')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_cp_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_cp_s1_kg" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_cp','tasleem_UPPER_cp_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_cp_s1_rp" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_cp','tasleem_UPPER_cp_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_cp_s1_kg" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_cp_s1_rp" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_cp_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_cp_s2_kg" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_cp','tasleem_UPPER_cp_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_cp_s2_rp" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_cp','tasleem_UPPER_cp_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_cp_s2_kg" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_cp_s2_rp" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_cp_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_cp_s3_kg" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_cp','tasleem_UPPER_cp_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_cp_s3_rp" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_cp','tasleem_UPPER_cp_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_cp_s3_kg" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_cp_s3_rp" onchange="onSetInput('tasleem_UPPER_cp','tasleem_UPPER_cp_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_cp_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_cp_last">—</td>
-<td class="reps-cell">3 × 8–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 18kg. If you hit 15 reps on all sets, go heavier next session.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_cp_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 18kg. If you hit 15 reps on all sets, go heavier next session.</div></td>
 </tr><tr id="tasleem_UPPER_pd_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -246,36 +237,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_pd')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_pd_btn" onclick="toggleSets('tasleem_UPPER_pd')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_pd_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pd_s1_kg" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_pd','tasleem_UPPER_pd_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pd_s1_rp" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_pd','tasleem_UPPER_pd_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pd_s1_kg" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pd_s1_rp" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pd_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pd_s2_kg" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_pd','tasleem_UPPER_pd_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pd_s2_rp" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_pd','tasleem_UPPER_pd_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pd_s2_kg" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pd_s2_rp" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pd_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pd_s3_kg" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_pd','tasleem_UPPER_pd_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pd_s3_rp" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_pd','tasleem_UPPER_pd_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pd_s3_kg" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pd_s3_rp" onchange="onSetInput('tasleem_UPPER_pd','tasleem_UPPER_pd_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pd_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_pd_last">—</td>
-<td class="reps-cell">3 × 8–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 18–25kg. Keep the pads in line — don't let them cross over.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_pd_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 18–25kg. Keep the pads in line — don't let them cross over.</div></td>
 </tr><tr><td colspan="4" class="section-divider upper">Back</td></tr><tr id="tasleem_UPPER_ngcr_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -285,36 +274,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_ngcr')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_ngcr_btn" onclick="toggleSets('tasleem_UPPER_ngcr')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_ngcr_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_ngcr_s1_kg" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_ngcr_s1_rp" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_ngcr_s1_kg" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_ngcr_s1_rp" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_ngcr_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_ngcr_s2_kg" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_ngcr_s2_rp" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_ngcr_s2_kg" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_ngcr_s2_rp" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_ngcr_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_ngcr_s3_kg" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_ngcr_s3_rp" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_ngcr_s3_kg" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_ngcr_s3_rp" onchange="onSetInput('tasleem_UPPER_ngcr','tasleem_UPPER_ngcr_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_ngcr_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_ngcr_last">—</td>
-<td class="reps-cell">3 × 10–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 18kg + 2.3kg clip. Slight forward lean at top, lean back as you pull. Squeeze elbows in at the finish.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_ngcr_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 18kg + 2.3kg clip. Slight forward lean at top, lean back as you pull. Squeeze elbows in at the finish.</div></td>
 </tr><tr id="tasleem_UPPER_lp_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -324,36 +311,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_lp')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_lp_btn" onclick="toggleSets('tasleem_UPPER_lp')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_lp_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lp_s1_kg" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_lp','tasleem_UPPER_lp_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_lp_s1_rp" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_lp','tasleem_UPPER_lp_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lp_s1_kg" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_lp_s1_rp" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_lp_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lp_s2_kg" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_lp','tasleem_UPPER_lp_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_lp_s2_rp" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_lp','tasleem_UPPER_lp_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lp_s2_kg" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_lp_s2_rp" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_lp_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lp_s3_kg" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_lp','tasleem_UPPER_lp_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_lp_s3_rp" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_lp','tasleem_UPPER_lp_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lp_s3_kg" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_lp_s3_rp" onchange="onSetInput('tasleem_UPPER_lp','tasleem_UPPER_lp_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_lp_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_lp_last">—</td>
-<td class="reps-cell">3 × 8–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 18–25kg. Drive elbows down and back — not behind you.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_lp_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 18–25kg. Drive elbows down and back — not behind you.</div></td>
 </tr><tr id="tasleem_UPPER_dbpo_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -363,36 +348,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_dbpo')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_dbpo_btn" onclick="toggleSets('tasleem_UPPER_dbpo')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_dbpo_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbpo_s1_kg" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_dbpo_s1_rp" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbpo_s1_kg" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_dbpo_s1_rp" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_dbpo_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbpo_s2_kg" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_dbpo_s2_rp" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbpo_s2_kg" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_dbpo_s2_rp" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_dbpo_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbpo_s3_kg" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_dbpo_s3_rp" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbpo_s3_kg" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_dbpo_s3_rp" onchange="onSetInput('tasleem_UPPER_dbpo','tasleem_UPPER_dbpo_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_dbpo_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_dbpo_last">—</td>
-<td class="reps-cell">3 × 10–12</td>
-<td class="notes-cell"><div class="note-hint">Start light — 6kg. Use a slight incline on the bench. Hold the dumbbell with both hands above the chest, lower slowly behind the head, feel the lats stretch.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_dbpo_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Start light — 6kg. Use a slight incline on the bench. Hold the dumbbell with both hands above the chest, lower slowly behind the head, feel the lats stretch.</div></td>
 </tr><tr><td colspan="4" class="section-divider upper">Shoulders</td></tr><tr id="tasleem_UPPER_sp_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -402,36 +385,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_sp')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_sp_btn" onclick="toggleSets('tasleem_UPPER_sp')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_sp_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_sp_s1_kg" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_sp','tasleem_UPPER_sp_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_sp_s1_rp" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_sp','tasleem_UPPER_sp_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_sp_s1_kg" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_sp_s1_rp" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_sp_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_sp_s2_kg" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_sp','tasleem_UPPER_sp_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_sp_s2_rp" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_sp','tasleem_UPPER_sp_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_sp_s2_kg" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_sp_s2_rp" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_sp_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_sp_s3_kg" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_sp','tasleem_UPPER_sp_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_sp_s3_rp" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_sp','tasleem_UPPER_sp_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_sp_s3_kg" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_sp_s3_rp" onchange="onSetInput('tasleem_UPPER_sp','tasleem_UPPER_sp_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_sp_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_sp_last">—</td>
-<td class="reps-cell">3 × 8–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 9kg. Use assisted setting until you can complete all sets unassisted.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_sp_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 9kg. Use assisted setting until you can complete all sets unassisted.</div></td>
 </tr><tr id="tasleem_UPPER_pfr_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -441,36 +422,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_pfr')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_pfr_btn" onclick="toggleSets('tasleem_UPPER_pfr')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_pfr_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 12–15</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pfr_s1_kg" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_pfr','tasleem_UPPER_pfr_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pfr_s1_rp" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_pfr','tasleem_UPPER_pfr_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pfr_s1_kg" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pfr_s1_rp" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pfr_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pfr_s2_kg" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_pfr','tasleem_UPPER_pfr_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pfr_s2_rp" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_pfr','tasleem_UPPER_pfr_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pfr_s2_kg" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pfr_s2_rp" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pfr_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pfr_s3_kg" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_pfr','tasleem_UPPER_pfr_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pfr_s3_rp" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_pfr','tasleem_UPPER_pfr_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pfr_s3_kg" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pfr_s3_rp" onchange="onSetInput('tasleem_UPPER_pfr','tasleem_UPPER_pfr_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pfr_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_pfr_last">—</td>
-<td class="reps-cell">3 × 12–15</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 5kg plate. Controlled movement — don't swing.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_pfr_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 5kg plate. Controlled movement — don't swing.</div></td>
 </tr><tr id="tasleem_UPPER_lr_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -480,36 +459,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_lr')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_lr_btn" onclick="toggleSets('tasleem_UPPER_lr')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_lr_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 6–8</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lr_s1_kg" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_lr','tasleem_UPPER_lr_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_lr_s1_rp" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_lr','tasleem_UPPER_lr_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lr_s1_kg" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_lr_s1_rp" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_lr_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lr_s2_kg" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_lr','tasleem_UPPER_lr_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_lr_s2_rp" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_lr','tasleem_UPPER_lr_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lr_s2_kg" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_lr_s2_rp" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_lr_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lr_s3_kg" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_lr','tasleem_UPPER_lr_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_lr_s3_rp" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_lr','tasleem_UPPER_lr_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_lr_s3_kg" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_lr_s3_rp" onchange="onSetInput('tasleem_UPPER_lr','tasleem_UPPER_lr_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_lr_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_lr_last">—</td>
-<td class="reps-cell">3 × 6–8</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 3kg. Lead with the elbows, not the wrists. Stop at shoulder height.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_lr_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 3kg. Lead with the elbows, not the wrists. Stop at shoulder height.</div></td>
 </tr><tr><td colspan="4" class="section-divider upper">Biceps</td></tr><tr id="tasleem_UPPER_bbc_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -519,36 +496,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_bbc')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_bbc_btn" onclick="toggleSets('tasleem_UPPER_bbc')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_bbc_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_bbc_s1_kg" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_bbc','tasleem_UPPER_bbc_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_bbc_s1_rp" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_bbc','tasleem_UPPER_bbc_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_bbc_s1_kg" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_bbc_s1_rp" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_bbc_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_bbc_s2_kg" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_bbc','tasleem_UPPER_bbc_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_bbc_s2_rp" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_bbc','tasleem_UPPER_bbc_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_bbc_s2_kg" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_bbc_s2_rp" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_bbc_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_bbc_s3_kg" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_bbc','tasleem_UPPER_bbc_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_bbc_s3_rp" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_bbc','tasleem_UPPER_bbc_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_bbc_s3_kg" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_bbc_s3_rp" onchange="onSetInput('tasleem_UPPER_bbc','tasleem_UPPER_bbc_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_bbc_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_bbc_last">—</td>
-<td class="reps-cell">3 × 8–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 10kg. Full range — all the way down, squeeze at top.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_bbc_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 10kg. Full range — all the way down, squeeze at top.</div></td>
 </tr><tr id="tasleem_UPPER_pc_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -558,36 +533,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_pc')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_pc_btn" onclick="toggleSets('tasleem_UPPER_pc')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_pc_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 4–6 + assisted</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pc_s1_kg" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_pc','tasleem_UPPER_pc_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pc_s1_rp" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_pc','tasleem_UPPER_pc_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pc_s1_kg" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pc_s1_rp" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pc_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pc_s2_kg" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_pc','tasleem_UPPER_pc_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pc_s2_rp" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_pc','tasleem_UPPER_pc_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pc_s2_kg" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pc_s2_rp" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pc_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pc_s3_kg" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_pc','tasleem_UPPER_pc_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_pc_s3_rp" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_pc','tasleem_UPPER_pc_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_pc_s3_kg" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_pc_s3_rp" onchange="onSetInput('tasleem_UPPER_pc','tasleem_UPPER_pc_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_pc_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_pc_last">—</td>
-<td class="reps-cell">3 × 4–6 + assisted</td>
-<td class="notes-cell"><div class="note-hint">9kg. Full reps first, then overload: get helped up on the concentric and lower very slowly on the eccentric (3–4 sec down).</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_pc_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">9kg. Full reps first, then overload: get helped up on the concentric and lower very slowly on the eccentric (3–4 sec down).</div></td>
 </tr><tr><td colspan="4" class="section-divider upper">Triceps</td></tr><tr id="tasleem_UPPER_tri_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -597,36 +570,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_tri')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_tri_btn" onclick="toggleSets('tasleem_UPPER_tri')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_tri_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_tri_s1_kg" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_tri','tasleem_UPPER_tri_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_tri_s1_rp" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_tri','tasleem_UPPER_tri_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_tri_s1_kg" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_tri_s1_rp" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_tri_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_tri_s2_kg" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_tri','tasleem_UPPER_tri_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_tri_s2_rp" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_tri','tasleem_UPPER_tri_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_tri_s2_kg" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_tri_s2_rp" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_tri_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_tri_s3_kg" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_tri','tasleem_UPPER_tri_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_tri_s3_rp" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_tri','tasleem_UPPER_tri_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_tri_s3_kg" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_tri_s3_rp" onchange="onSetInput('tasleem_UPPER_tri','tasleem_UPPER_tri_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_tri_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_tri_last">—</td>
-<td class="reps-cell">3 × 10–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 4kg. Keep elbows tucked — don't flare out.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_tri_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 4kg. Keep elbows tucked — don't flare out.</div></td>
 </tr><tr><td colspan="4" class="section-divider func">Functional & Core</td></tr><tr id="tasleem_UPPER_be_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -636,36 +607,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_be')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_be_btn" onclick="toggleSets('tasleem_UPPER_be')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_be_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–15</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_be_s1_kg" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_be','tasleem_UPPER_be_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_be_s1_rp" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_be','tasleem_UPPER_be_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_be_s1_kg" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_be_s1_rp" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_be_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_be_s2_kg" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_be','tasleem_UPPER_be_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_be_s2_rp" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_be','tasleem_UPPER_be_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_be_s2_kg" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_be_s2_rp" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_be_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_be_s3_kg" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_be','tasleem_UPPER_be_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_be_s3_rp" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_be','tasleem_UPPER_be_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_be_s3_kg" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_be_s3_rp" onchange="onSetInput('tasleem_UPPER_be','tasleem_UPPER_be_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_be_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_be_last">—</td>
-<td class="reps-cell">3 × 10–15</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 6–8kg. Control the lower back — don't hyperextend at the top.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_be_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 6–8kg. Control the lower back — don't hyperextend at the top.</div></td>
 </tr><tr id="tasleem_UPPER_dbt_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -675,36 +644,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_dbt')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_dbt_btn" onclick="toggleSets('tasleem_UPPER_dbt')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_dbt_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 6–8</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbt_s1_kg" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_dbt','tasleem_UPPER_dbt_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_dbt_s1_rp" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_dbt','tasleem_UPPER_dbt_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbt_s1_kg" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_dbt_s1_rp" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_dbt_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbt_s2_kg" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_dbt','tasleem_UPPER_dbt_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_dbt_s2_rp" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_dbt','tasleem_UPPER_dbt_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbt_s2_kg" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_dbt_s2_rp" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_dbt_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbt_s3_kg" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_dbt','tasleem_UPPER_dbt_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_dbt_s3_rp" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_dbt','tasleem_UPPER_dbt_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_dbt_s3_kg" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_dbt_s3_rp" onchange="onSetInput('tasleem_UPPER_dbt','tasleem_UPPER_dbt_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_dbt_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_dbt_last">—</td>
-<td class="reps-cell">3 × 6–8</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 4kg each side. Full squat → press overhead in one fluid movement.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_dbt_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 4kg each side. Full squat → press overhead in one fluid movement.</div></td>
 </tr><tr id="tasleem_UPPER_hcr_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -714,36 +681,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_hcr')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_hcr_btn" onclick="toggleSets('tasleem_UPPER_hcr')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_hcr_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_hcr_s1_kg" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_hcr','tasleem_UPPER_hcr_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_hcr_s1_rp" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_hcr','tasleem_UPPER_hcr_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_hcr_s1_kg" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_hcr_s1_rp" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_hcr_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_hcr_s2_kg" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_hcr','tasleem_UPPER_hcr_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_hcr_s2_rp" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_hcr','tasleem_UPPER_hcr_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_hcr_s2_kg" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_hcr_s2_rp" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_hcr_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_hcr_s3_kg" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_hcr','tasleem_UPPER_hcr_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_hcr_s3_rp" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_hcr','tasleem_UPPER_hcr_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_hcr_s3_kg" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_hcr_s3_rp" onchange="onSetInput('tasleem_UPPER_hcr','tasleem_UPPER_hcr_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_hcr_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_hcr_last">—</td>
-<td class="reps-cell">3 × 10–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 6kg plate. Hold the crunch at the top for 1 sec.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_hcr_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 6kg plate. Hold the crunch at the top for 1 sec.</div></td>
 </tr><tr id="tasleem_UPPER_rt_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -753,36 +718,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_UPPER_rt')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_UPPER_rt_btn" onclick="toggleSets('tasleem_UPPER_rt')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_UPPER_rt_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 6–8 each side</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_rt_s1_kg" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_rt','tasleem_UPPER_rt_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_rt_s1_rp" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s1')" onkeydown="handleEnter(event,'tasleem_UPPER_rt','tasleem_UPPER_rt_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_rt_s1_kg" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_rt_s1_rp" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s1')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_rt_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_rt_s2_kg" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_rt','tasleem_UPPER_rt_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_rt_s2_rp" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s2')" onkeydown="handleEnter(event,'tasleem_UPPER_rt','tasleem_UPPER_rt_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_rt_s2_kg" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_rt_s2_rp" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s2')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_rt_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_rt_s3_kg" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_rt','tasleem_UPPER_rt_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_UPPER_rt_s3_rp" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s3')" onkeydown="handleEnter(event,'tasleem_UPPER_rt','tasleem_UPPER_rt_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_UPPER_rt_s3_kg" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_UPPER_rt_s3_rp" onchange="onSetInput('tasleem_UPPER_rt','tasleem_UPPER_rt_s3')">
 </div>
 <span class="set-saved" id="tasleem_UPPER_rt_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_UPPER_rt_last">—</td>
-<td class="reps-cell">3 × 6–8 each side</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 6kg. Keep feet off the floor if comfortable. Controlled rotation.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_UPPER_rt_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 6kg. Keep feet off the floor if comfortable. Controlled rotation.</div></td>
 </tr></tbody>
 </table></div>
 </div></div>
@@ -797,7 +760,7 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 </div>
 <div class="table-wrap"><table class="ex-table">
 <thead><tr>
-<th>Exercise</th><th>Last Session</th><th>Target</th><th>Notes</th>
+<th>Exercise</th><th>Target</th><th>Log Sets</th><th>Coaching Notes</th>
 </tr></thead>
 <tbody><tr><td colspan="4" class="section-divider lower">Quads & Compound</td></tr><tr id="tasleem_LOWER_lp_row">
 <td class="ex-cell">
@@ -808,36 +771,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_lp')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_lp_btn" onclick="toggleSets('tasleem_LOWER_lp')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_lp_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 12–15</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_lp_s1_kg" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_lp','tasleem_LOWER_lp_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_lp_s1_rp" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_lp','tasleem_LOWER_lp_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_lp_s1_kg" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_lp_s1_rp" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_lp_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_lp_s2_kg" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_lp','tasleem_LOWER_lp_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_lp_s2_rp" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_lp','tasleem_LOWER_lp_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_lp_s2_kg" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_lp_s2_rp" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_lp_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_lp_s3_kg" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_lp','tasleem_LOWER_lp_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_lp_s3_rp" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_lp','tasleem_LOWER_lp_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_lp_s3_kg" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_lp_s3_rp" onchange="onSetInput('tasleem_LOWER_lp','tasleem_LOWER_lp_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_lp_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_lp_last">—</td>
-<td class="reps-cell">3 × 12–15</td>
-<td class="notes-cell"><div class="note-hint">Starting weights: 25kg × 20 → 32kg × 18. If you hit 15+ reps comfortably, increase weight.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_lp_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weights: 25kg × 20 → 32kg × 18. If you hit 15+ reps comfortably, increase weight.</div></td>
 </tr><tr id="tasleem_LOWER_sms_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -847,36 +808,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_sms')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_sms_btn" onclick="toggleSets('tasleem_LOWER_sms')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_sms_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sms_s1_kg" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_sms','tasleem_LOWER_sms_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_sms_s1_rp" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_sms','tasleem_LOWER_sms_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sms_s1_kg" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_sms_s1_rp" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_sms_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sms_s2_kg" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_sms','tasleem_LOWER_sms_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_sms_s2_rp" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_sms','tasleem_LOWER_sms_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sms_s2_kg" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_sms_s2_rp" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_sms_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sms_s3_kg" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_sms','tasleem_LOWER_sms_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_sms_s3_rp" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_sms','tasleem_LOWER_sms_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sms_s3_kg" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_sms_s3_rp" onchange="onSetInput('tasleem_LOWER_sms','tasleem_LOWER_sms_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_sms_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_sms_last">—</td>
-<td class="reps-cell">3 × 8–12</td>
-<td class="notes-cell"><div class="note-hint">Feet slightly forward of the bar. Control the descent, drive through heels. Great for learning the squat pattern safely.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_sms_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Feet slightly forward of the bar. Control the descent, drive through heels. Great for learning the squat pattern safely.</div></td>
 </tr><tr id="tasleem_LOWER_gsq_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -886,36 +845,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_gsq')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_gsq_btn" onclick="toggleSets('tasleem_LOWER_gsq')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_gsq_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gsq_s1_kg" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_gsq','tasleem_LOWER_gsq_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_gsq_s1_rp" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_gsq','tasleem_LOWER_gsq_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gsq_s1_kg" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_gsq_s1_rp" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_gsq_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gsq_s2_kg" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_gsq','tasleem_LOWER_gsq_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_gsq_s2_rp" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_gsq','tasleem_LOWER_gsq_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gsq_s2_kg" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_gsq_s2_rp" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_gsq_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gsq_s3_kg" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_gsq','tasleem_LOWER_gsq_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_gsq_s3_rp" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_gsq','tasleem_LOWER_gsq_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gsq_s3_kg" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_gsq_s3_rp" onchange="onSetInput('tasleem_LOWER_gsq','tasleem_LOWER_gsq_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_gsq_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_gsq_last">—</td>
-<td class="reps-cell">3 × 10–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 12kg KB. Keep chest tall, knees tracking over toes.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_gsq_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 12kg KB. Keep chest tall, knees tracking over toes.</div></td>
 </tr><tr id="tasleem_LOWER_le_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -925,36 +882,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_le')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_le_btn" onclick="toggleSets('tasleem_LOWER_le')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_le_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 12–15</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_le_s1_kg" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_le','tasleem_LOWER_le_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_le_s1_rp" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_le','tasleem_LOWER_le_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_le_s1_kg" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_le_s1_rp" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_le_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_le_s2_kg" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_le','tasleem_LOWER_le_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_le_s2_rp" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_le','tasleem_LOWER_le_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_le_s2_kg" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_le_s2_rp" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_le_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_le_s3_kg" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_le','tasleem_LOWER_le_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_le_s3_rp" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_le','tasleem_LOWER_le_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_le_s3_kg" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_le_s3_rp" onchange="onSetInput('tasleem_LOWER_le','tasleem_LOWER_le_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_le_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_le_last">—</td>
-<td class="reps-cell">3 × 12–15</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 11kg+. Full extension — squeeze quad at the top. If 15+ reps, go heavier.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_le_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 11kg+. Full extension — squeeze quad at the top. If 15+ reps, go heavier.</div></td>
 </tr><tr><td colspan="4" class="section-divider lower">Hamstrings & Glutes</td></tr><tr id="tasleem_LOWER_hc_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -964,36 +919,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_hc')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_hc_btn" onclick="toggleSets('tasleem_LOWER_hc')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_hc_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 12–15</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hc_s1_kg" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_hc','tasleem_LOWER_hc_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_hc_s1_rp" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_hc','tasleem_LOWER_hc_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hc_s1_kg" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_hc_s1_rp" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_hc_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hc_s2_kg" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_hc','tasleem_LOWER_hc_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_hc_s2_rp" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_hc','tasleem_LOWER_hc_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hc_s2_kg" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_hc_s2_rp" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_hc_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hc_s3_kg" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_hc','tasleem_LOWER_hc_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_hc_s3_rp" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_hc','tasleem_LOWER_hc_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hc_s3_kg" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_hc_s3_rp" onchange="onSetInput('tasleem_LOWER_hc','tasleem_LOWER_hc_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_hc_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_hc_last">—</td>
-<td class="reps-cell">3 × 12–15</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 11kg + 2.3kg clip. Slow on the way down — control the eccentric. If 15+ reps, go heavier.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_hc_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 11kg + 2.3kg clip. Slow on the way down — control the eccentric. If 15+ reps, go heavier.</div></td>
 </tr><tr id="tasleem_LOWER_gb_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -1003,36 +956,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_gb')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_gb_btn" onclick="toggleSets('tasleem_LOWER_gb')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_gb_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gb_s1_kg" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_gb','tasleem_LOWER_gb_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_gb_s1_rp" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_gb','tasleem_LOWER_gb_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gb_s1_kg" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_gb_s1_rp" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_gb_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gb_s2_kg" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_gb','tasleem_LOWER_gb_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_gb_s2_rp" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_gb','tasleem_LOWER_gb_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gb_s2_kg" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_gb_s2_rp" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_gb_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gb_s3_kg" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_gb','tasleem_LOWER_gb_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_gb_s3_rp" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_gb','tasleem_LOWER_gb_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_gb_s3_kg" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_gb_s3_rp" onchange="onSetInput('tasleem_LOWER_gb','tasleem_LOWER_gb_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_gb_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_gb_last">—</td>
-<td class="reps-cell">3 × 10–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: bodyweight / 0kg bar. Drive through heels, full hip extension at top.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_gb_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: bodyweight / 0kg bar. Drive through heels, full hip extension at top.</div></td>
 </tr><tr id="tasleem_LOWER_krdl_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -1042,36 +993,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_krdl')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_krdl_btn" onclick="toggleSets('tasleem_LOWER_krdl')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_krdl_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 10–15</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_krdl_s1_kg" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_krdl','tasleem_LOWER_krdl_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_krdl_s1_rp" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_krdl','tasleem_LOWER_krdl_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_krdl_s1_kg" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_krdl_s1_rp" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_krdl_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_krdl_s2_kg" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_krdl','tasleem_LOWER_krdl_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_krdl_s2_rp" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_krdl','tasleem_LOWER_krdl_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_krdl_s2_kg" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_krdl_s2_rp" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_krdl_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_krdl_s3_kg" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_krdl','tasleem_LOWER_krdl_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_krdl_s3_rp" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_krdl','tasleem_LOWER_krdl_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_krdl_s3_kg" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_krdl_s3_rp" onchange="onSetInput('tasleem_LOWER_krdl','tasleem_LOWER_krdl_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_krdl_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_krdl_last">—</td>
-<td class="reps-cell">3 × 10–15</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 8kg. Soft bend in knees, hinge at hips — feel the hamstring stretch.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_krdl_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 8kg. Soft bend in knees, hinge at hips — feel the hamstring stretch.</div></td>
 </tr><tr><td colspan="4" class="section-divider lower">Abductors & Adductors</td></tr><tr id="tasleem_LOWER_habd_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -1081,36 +1030,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_habd')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_habd_btn" onclick="toggleSets('tasleem_LOWER_habd')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_habd_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 12–15</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_habd_s1_kg" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_habd','tasleem_LOWER_habd_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_habd_s1_rp" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_habd','tasleem_LOWER_habd_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_habd_s1_kg" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_habd_s1_rp" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_habd_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_habd_s2_kg" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_habd','tasleem_LOWER_habd_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_habd_s2_rp" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_habd','tasleem_LOWER_habd_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_habd_s2_kg" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_habd_s2_rp" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_habd_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_habd_s3_kg" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_habd','tasleem_LOWER_habd_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_habd_s3_rp" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_habd','tasleem_LOWER_habd_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_habd_s3_kg" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_habd_s3_rp" onchange="onSetInput('tasleem_LOWER_habd','tasleem_LOWER_habd_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_habd_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_habd_last">—</td>
-<td class="reps-cell">3 × 12–15</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 25kg × 15. Push knees out against the pads. Squeeze the glute med at full range.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_habd_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 25kg × 15. Push knees out against the pads. Squeeze the glute med at full range.</div></td>
 </tr><tr id="tasleem_LOWER_hadd_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -1120,36 +1067,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_hadd')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_hadd_btn" onclick="toggleSets('tasleem_LOWER_hadd')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_hadd_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–12</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hadd_s1_kg" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_hadd','tasleem_LOWER_hadd_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_hadd_s1_rp" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_hadd','tasleem_LOWER_hadd_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hadd_s1_kg" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_hadd_s1_rp" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_hadd_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hadd_s2_kg" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_hadd','tasleem_LOWER_hadd_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_hadd_s2_rp" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_hadd','tasleem_LOWER_hadd_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hadd_s2_kg" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_hadd_s2_rp" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_hadd_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hadd_s3_kg" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_hadd','tasleem_LOWER_hadd_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_hadd_s3_rp" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_hadd','tasleem_LOWER_hadd_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_hadd_s3_kg" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_hadd_s3_rp" onchange="onSetInput('tasleem_LOWER_hadd','tasleem_LOWER_hadd_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_hadd_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_hadd_last">—</td>
-<td class="reps-cell">3 × 8–12</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 25kg × 8. Controlled — don't let the weight slam the pads together.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_hadd_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 25kg × 8. Controlled — don't let the weight slam the pads together.</div></td>
 </tr><tr><td colspan="4" class="section-divider func">Functional & Stability</td></tr><tr id="tasleem_LOWER_su_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -1159,36 +1104,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_su')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_su_btn" onclick="toggleSets('tasleem_LOWER_su')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_su_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8 each side</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_su_s1_kg" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_su','tasleem_LOWER_su_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_su_s1_rp" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_su','tasleem_LOWER_su_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_su_s1_kg" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_su_s1_rp" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_su_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_su_s2_kg" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_su','tasleem_LOWER_su_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_su_s2_rp" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_su','tasleem_LOWER_su_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_su_s2_kg" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_su_s2_rp" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_su_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_su_s3_kg" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_su','tasleem_LOWER_su_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_su_s3_rp" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_su','tasleem_LOWER_su_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_su_s3_kg" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_su_s3_rp" onchange="onSetInput('tasleem_LOWER_su','tasleem_LOWER_su_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_su_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_su_last">—</td>
-<td class="reps-cell">3 × 8 each side</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 4kg DBs. Use a 12" box. Drive through the heel of the working leg.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_su_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 4kg DBs. Use a 12" box. Drive through the heel of the working leg.</div></td>
 </tr><tr id="tasleem_LOWER_sd_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -1198,36 +1141,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_sd')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_sd_btn" onclick="toggleSets('tasleem_LOWER_sd')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_sd_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 8–10 each side</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sd_s1_kg" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_sd','tasleem_LOWER_sd_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_sd_s1_rp" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_sd','tasleem_LOWER_sd_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sd_s1_kg" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_sd_s1_rp" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_sd_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sd_s2_kg" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_sd','tasleem_LOWER_sd_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_sd_s2_rp" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_sd','tasleem_LOWER_sd_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sd_s2_kg" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_sd_s2_rp" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_sd_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sd_s3_kg" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_sd','tasleem_LOWER_sd_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_sd_s3_rp" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_sd','tasleem_LOWER_sd_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_sd_s3_kg" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_sd_s3_rp" onchange="onSetInput('tasleem_LOWER_sd','tasleem_LOWER_sd_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_sd_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_sd_last">—</td>
-<td class="reps-cell">3 × 8–10 each side</td>
-<td class="notes-cell"><div class="note-hint">Setup: 2 × 25kg bumper plates stacked. Stand on one leg. Slight hinge at the hip as the hips go back — lower slowly, tap the heel down, drive back up. Bodyweight only. Single leg — control is everything.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_sd_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Setup: 2 × 25kg bumper plates stacked. Stand on one leg. Slight hinge at the hip as the hips go back — lower slowly, tap the heel down, drive back up. Bodyweight only. Single leg — control is everything.</div></td>
 </tr><tr id="tasleem_LOWER_scm_row">
 <td class="ex-cell">
   <div class="ex-name-wrap">
@@ -1237,36 +1178,34 @@ Reference document for AB Performance · All current lifts, weights &amp; coachi
 <button class="custom-ex-btn" onclick="addCustomEx('tasleem_LOWER_scm')">Use</button>
 </div></div>
   </div>
-  <button class="expand-btn" id="tasleem_LOWER_scm_btn" onclick="toggleSets('tasleem_LOWER_scm')">Log ▾</button>
-  <div class="sets-grid" id="tasleem_LOWER_scm_grid"><div class="set-row">
+</td>
+<td class="reps-cell">3 × 12 each side</td>
+<td class="log-cell"><div class="set-rows"><div class="set-row">
 <span class="set-label">Set 1</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_scm_s1_kg" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_scm','tasleem_LOWER_scm_s1')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_scm_s1_rp" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s1')" onkeydown="handleEnter(event,'tasleem_LOWER_scm','tasleem_LOWER_scm_s1')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_scm_s1_kg" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s1')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_scm_s1_rp" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s1')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_scm_s1_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 2</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_scm_s2_kg" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_scm','tasleem_LOWER_scm_s2')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_scm_s2_rp" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s2')" onkeydown="handleEnter(event,'tasleem_LOWER_scm','tasleem_LOWER_scm_s2')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_scm_s2_kg" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s2')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_scm_s2_rp" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s2')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_scm_s2_saved">✓</span>
 </div><div class="set-row">
 <span class="set-label">Set 3</span>
 <div class="set-inputs">
-<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_scm_s3_kg" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_scm','tasleem_LOWER_scm_s3')">
-<span>kg ×</span>
-<input type="number" placeholder="reps" id="tasleem_LOWER_scm_s3_rp" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s3')" onkeydown="handleEnter(event,'tasleem_LOWER_scm','tasleem_LOWER_scm_s3')">
+<input type="number" placeholder="kg" step="0.5" id="tasleem_LOWER_scm_s3_kg" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s3')">
+<span>×</span>
+<input type="number" placeholder="reps" id="tasleem_LOWER_scm_s3_rp" onchange="onSetInput('tasleem_LOWER_scm','tasleem_LOWER_scm_s3')">
 </div>
 <span class="set-saved" id="tasleem_LOWER_scm_s3_saved">✓</span>
-</div></div>
-</td>
-<td class="last-cell empty" id="tasleem_LOWER_scm_last">—</td>
-<td class="reps-cell">3 × 12 each side</td>
-<td class="notes-cell"><div class="note-hint">Starting weight: 8kg. Walk tall — resist leaning to the weighted side. Core tight throughout.</div><textarea class="note-ta" placeholder="How did it feel?" data-notekey="tasleem_LOWER_scm_note" rows="2"></textarea></td>
+</div></div></td>
+<td class="notes-cell"><div class="static-note">Starting weight: 8kg. Walk tall — resist leaning to the weighted side. Core tight throughout.</div></td>
 </tr></tbody>
 </table></div>
 </div></div>
@@ -1336,74 +1275,43 @@ async function doLogout(){
 
 /* ── Storage ── */
 var ABP = 'ABP_';
-function exShort(exKey){var a=exKey.indexOf('_');var b=exKey.indexOf('_',a+1);return b>=0?exKey.slice(b+1):exKey;}
-function sessOf(exKey){var a=exKey.indexOf('_');var b=exKey.indexOf('_',a+1);return exKey.slice(a+1,b);}
-function saveSet(setKey,kg,rp,exKey){
-  var rec={kg:parseFloat(kg),rp:parseInt(rp),t:Date.now(),sess:sessOf(exKey)};
-  try{localStorage.setItem(ABP+setKey,JSON.stringify(rec));}catch(e){}
+function onSetInput(exKey,setKey){
+  var kgEl=document.getElementById(setKey+'_kg');
+  var rpEl=document.getElementById(setKey+'_rp');
+  if(!kgEl||!rpEl)return;
+  var kg=kgEl.value,rp=rpEl.value;
+  if(kg||rp){
+    try{localStorage.setItem(ABP+setKey,JSON.stringify({kg:kg,rp:rp,t:Date.now()}));}catch(e){}
+    var saved=document.getElementById(setKey+'_saved');
+    if(saved){saved.classList.add('show');setTimeout(function(){saved.classList.remove('show');},1000);}
+  }
 }
-function getBestForEx(exKey){
-  var short=exShort(exKey);var curSess=sessOf(exKey);var suffix='_'+short+'_s';var best=null;
+function restoreSets(sessId){
+  var sess=document.getElementById(sessId);if(!sess)return;
   for(var i=0;i<localStorage.length;i++){
     var k=localStorage.key(i);
     if(!k||k.slice(0,ABP.length)!==ABP)continue;
     var inner=k.slice(ABP.length);
-    if(inner.indexOf(suffix)<0)continue;
     if(!/_s\d+$/.test(inner))continue;
-    if(inner.indexOf('_'+curSess+'_')>=0)continue;
     var d=JSON.parse(localStorage.getItem(k));
-    if(d&&d.kg&&d.rp){if(!best||d.t>best.t)best=d;}
-  }
-  return best;
-}
-function refreshLastCell(exKey){
-  var cell=document.getElementById(exKey+'_last');if(!cell)return;
-  var best=getBestForEx(exKey);
-  if(best){cell.textContent=best.kg+'kg × '+best.rp;cell.classList.remove('empty');}
-  else{cell.textContent='—';cell.classList.add('empty');}
-}
-function refreshAllLastCells(sessId){
-  var sess=document.getElementById(sessId);if(!sess)return;
-  sess.querySelectorAll('[id$="_last"]').forEach(function(cell){
-    var exKey=cell.id.replace('_last','');refreshLastCell(exKey);
-  });
-}
-function onSetInput(exKey,setKey){
-  var kgEl=document.getElementById(setKey+'_kg');var rpEl=document.getElementById(setKey+'_rp');
-  if(!kgEl||!rpEl)return;
-  var kg=kgEl.value,rp=rpEl.value;
-  if(kg&&rp){
-    saveSet(setKey,kg,rp,exKey);
-    var saved=document.getElementById(setKey+'_saved');
-    if(saved){saved.classList.add('show');setTimeout(function(){saved.classList.remove('show');},1200);}
-    refreshLastCell(exKey);
+    if(!d)continue;
+    var kgEl=document.getElementById(inner+'_kg');
+    var rpEl=document.getElementById(inner+'_rp');
+    if(kgEl&&d.kg)kgEl.value=d.kg;
+    if(rpEl&&d.rp)rpEl.value=d.rp;
   }
 }
-function handleEnter(e,exKey,setKey){if(e.key==='Enter'){e.preventDefault();onSetInput(exKey,setKey);}}
-function toggleSets(exKey){
-  var grid=document.getElementById(exKey+'_grid');var btn=document.getElementById(exKey+'_btn');
-  if(!grid)return;var open=grid.classList.toggle('open');
-  if(btn)btn.classList.toggle('open',open);
-  if(open){restoreSets(exKey);refreshLastCell(exKey);}
-}
-function restoreSets(exKey){
-  var i=1;
-  while(true){
-    var k=exKey+'_s'+i;var kgEl=document.getElementById(k+'_kg');if(!kgEl)break;
-    var d=localStorage.getItem(ABP+k);
-    if(d){var r=JSON.parse(d);if(r.kg)kgEl.value=r.kg;var rpEl=document.getElementById(k+'_rp');if(rpEl&&r.rp)rpEl.value=r.rp;}
-    i++;
-  }
+
+/* ── Variation dropdowns ── */
+function setExName(exKey,name){
+  var btn=document.getElementById(exKey+'_namebtn');if(!btn)return;
+  var tn=btn.childNodes[0];
+  if(tn&&tn.nodeType===3){tn.nodeValue=name;}else{btn.prepend(document.createTextNode(name));}
 }
 function toggleVariations(exKey){
   var dd=document.getElementById(exKey+'_dd');if(!dd)return;
   document.querySelectorAll('.variation-dropdown.open').forEach(function(el){if(el!==dd)el.classList.remove('open');});
   dd.classList.toggle('open');
-}
-function setExName(exKey,name){
-  var btn=document.getElementById(exKey+'_namebtn');if(!btn)return;
-  var tn=btn.childNodes[0];
-  if(tn&&tn.nodeType===3){tn.nodeValue=name;}else{btn.prepend(document.createTextNode(name));}
 }
 function selectVariation(exKey,name,optEl){
   setExName(exKey,name);
@@ -1419,14 +1327,6 @@ function addCustomEx(exKey){
   if(dd){dd.querySelectorAll('.variation-opt').forEach(function(o){o.classList.remove('active');});dd.classList.remove('open');}
   inp.value='';
 }
-function saveNote(ta){var key=ta.getAttribute('data-notekey');if(!key)return;try{localStorage.setItem(ABP+key,ta.value);}catch(e){}}
-function restoreNotes(sessId){
-  var sess=document.getElementById(sessId);if(!sess)return;
-  sess.querySelectorAll('.note-ta').forEach(function(ta){
-    var key=ta.getAttribute('data-notekey');if(!key)return;
-    var saved=localStorage.getItem(ABP+key);if(saved)ta.value=saved;
-  });
-}
 function restoreVariations(sessId){
   var sess=document.getElementById(sessId);if(!sess)return;
   sess.querySelectorAll('[id$="_namebtn"]').forEach(function(btn){
@@ -1441,14 +1341,14 @@ function showSess(id){
   document.querySelectorAll('.nav-btn').forEach(function(b){
     if(b.getAttribute('onclick')==="showSess('"+id+"')")b.classList.add('active');
   });
-  restoreVariations(id);restoreNotes(id);refreshAllLastCells(id);
+  restoreVariations(id);
+  restoreSets(id);
 }
 document.addEventListener('click',function(e){
   if(!e.target.closest('.ex-name-wrap'))
     document.querySelectorAll('.variation-dropdown.open').forEach(function(dd){dd.classList.remove('open');});
 });
 document.addEventListener('DOMContentLoaded',function(){
-  document.querySelectorAll('.note-ta').forEach(function(ta){ta.addEventListener('input',function(){saveNote(ta);});});
   document.getElementById('gatePass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
   checkSession();
   showSess('tasleem_INFO');
